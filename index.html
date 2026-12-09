@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foodnati | Delivery Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- FONT AWESOME ICONS -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD2hgcJp6XDdASnobecdVBlq4KBc_UYCvI&libraries=places&loading=async"
+  async
+  defer>
+</script>
+<style>
+:root{--pink:#e82b65;--dark:#20212a}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%}body{font-family:'DM Sans',sans-serif;color:var(--dark);background:linear-gradient(180deg,#f8c8d9 0%,#fbe0e9 32%,#fff0f5 58%,#fff 88%,#fff 100%);background-attachment:fixed}.login-page{min-height:100dvh;width:100%;max-width:1200px;margin:auto;padding:30px 55px;display:flex;align-items:center;justify-content:center}.login-layout{width:100%;display:flex;align-items:center;gap:70px}.image-section{flex:1 1 55%;min-width:0;display:flex;align-items:center;justify-content:center}.delivery-image{display:block;width:100%;height:auto;max-height:80dvh;object-fit:contain}.login-content{flex:1 1 45%;min-width:0;max-width:440px}.login-content h1{margin:0 0 34px;font-family:Fredoka,sans-serif;font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.15;letter-spacing:-.7px}.login-content h1 span{color:var(--pink)}.field-label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}.mobile-box{height:58px;display:flex;align-items:center;border:1.5px solid #e1e2e8;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.85);transition:border-color .2s}.mobile-box:focus-within{border-color:var(--pink)}.mobile-box.invalid{border-color:#dc3545}.country-code{padding:0 16px;font-size:16px;font-weight:700;border-right:1px solid #e1e2e8}.mobile-box input{flex:1;min-width:0;width:100%;height:100%;padding:0 16px;border:0;outline:0;background:transparent;font-family:inherit;font-size:16px}.mobile-box input::placeholder{color:#b0b3bd}.error{display:none;margin:9px 0 0;color:#dc3545;font-size:12px;line-height:1.5}.error.show{display:block}.terms{width:100%;margin:18px 0;font-size:clamp(8px,2.25vw,11px);line-height:1.4;text-align:center;color:#777c89;white-space:nowrap;letter-spacing:-.2px}.terms a{color:var(--pink);text-decoration:none!important;font-weight:700}.primary-btn{width:100%;height:58px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-size:19px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center}.primary-btn:disabled{opacity:.78;cursor:wait}.primary-btn:active:not(:disabled){transform:scale(.99)}.spinner{display:inline-block;width:23px;height:23px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.otp-sub{font-size:14px;color:#687081;margin:0 0 22px}.otp-sub strong{color:var(--dark)}.otp-boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.7vw,11px);margin:8px 0 0}.otp-digit{width:100%;min-width:0;height:clamp(45px,12vw,61px);border:1.5px solid #dfe1e8;border-radius:11px;background:rgba(255,255,255,.88);text-align:center;font-family:Fredoka,sans-serif;font-size:clamp(19px,5vw,25px);color:var(--dark);outline:none;caret-color:var(--pink)}.otp-digit:focus{border-color:var(--pink);box-shadow:0 0 0 2px #e82b6515}.otp-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 23px;font-size:13px}.link-btn{border:0;background:none;padding:0;color:var(--pink);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.link-btn:disabled{color:#999;cursor:default}.countdown{color:#858a97;font-size:12px}.otp-verify{margin-top:8px}.view[hidden]{display:none!important}.success{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#ecf9f0;color:#18763c;text-align:center;font-size:13px}.success.show{display:block}#recaptcha-container{position:absolute;pointer-events:none}
+@media(max-width:768px){.login-page{min-height:100dvh;max-width:480px;padding:18px 24px 28px;display:block}.login-layout{min-height:calc(100dvh - 46px);display:flex;flex-direction:column;align-items:stretch;gap:0}.image-section{flex:1 1 auto;min-height:0;width:100%;padding:8px 0 16px}.delivery-image{width:100%;max-width:370px;height:100%;max-height:min(48dvh,420px);object-fit:contain}.login-content{flex:0 0 auto;width:100%;max-width:none}.login-content h1{font-size:clamp(29px,7.8vw,36px);line-height:1.16;margin-bottom:28px}.mobile-box,.primary-btn{height:56px}}
+@media(max-width:768px) and (max-height:650px){.login-page{padding-top:12px;padding-bottom:18px}.login-layout{min-height:calc(100dvh - 30px)}.image-section{padding-bottom:8px}.delivery-image{max-height:32dvh}.login-content h1{font-size:28px;margin-bottom:16px}}
+
+/* OTP SCREEN: white, image-free, neutral controls */
+body.otp-active{background:#fff;background-attachment:scroll}
+body.otp-active .image-section{display:none!important}
+body.otp-active .login-page{max-width:720px;padding:80px 24px 28px;align-items:flex-start}
+body.otp-active .login-layout{display:block;min-height:0}
+body.otp-active .login-content{max-width:100%;width:100%}
+body.otp-active #otpView h1{font-size:clamp(28px,5vw,38px);margin:0 0 12px;color:#20212a}
+body.otp-active #otpView h1 span{color:inherit}
+body.otp-active .otp-sub{margin-bottom:30px;color:#666d78}
+body.otp-active .otp-digit{background:#fff;border-color:#d9dce2;caret-color:#20212a}
+body.otp-active .otp-digit:focus{border-color:#20212a;box-shadow:0 0 0 2px #20212a10}
+body.otp-active .link-btn{color:#20212a}
+body.otp-active .link-btn:disabled{color:#9a9da6}
+body.otp-active .otp-verify{background:#b9efc9;color:#164b2b}
+body.otp-active .otp-verify:disabled{opacity:.75}
+body.otp-active .otp-verify .spinner{border-color:rgba(22,75,43,.2);border-top-color:#164b2b}
+body.otp-active .otp-actions{margin-top:22px}
+@media(max-width:768px){
+ body.otp-active .login-page{width:100%;max-width:none;min-height:100dvh;padding:calc(75px + env(safe-area-inset-top)) 22px calc(100px + env(safe-area-inset-bottom));display:block}
+ body.otp-active .login-layout{min-height:0;display:block}
+ body.otp-active .login-content{max-width:none}
+ body.otp-active #otpView h1{font-size:32px;margin-bottom:12px}
+ body.otp-active .otp-boxes{gap:8px}
+ body.otp-active .otp-digit{height:clamp(45px,12vw,60px)}
+ body.otp-active .otp-verify{position:fixed;left:22px;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));width:calc(100% - 44px);height:56px;z-index:10}
+}
+
+
+/* Available delivery stores - same as Search your location */
+h2.location-section-title {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  color: #20212a;
+  margin: 10px 0 8px;
+}
+/* Remove black tap highlight */
+* {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+button,
+a,
+[role="button"] {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none !important;
+}
+.foodnati-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #fce7ef;
+  color: #e82b65;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}#vehicleScreen #vehicleBack {
+    display: none !important;
+}
+
+.submit-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: #e82b65;
+  z-index: -1;
+  transition: width 0.18s ease;
+}
+
+.submit-label {
+  position: relative;
+  z-index: 1;
+}
+
+.foodnati-submit.uploading {
+  color: #fff;
+  cursor: wait;
+}
+
+.foodnati-submit.success {
+  background: #e82b65;
+  color: #fff;
+}
+
+.foodnati-submit:disabled {
+  opacity: 1;
+}
+.fn-digilocker-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+#fnDigiLockerBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: #2855c5;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#fnDigiLockerBtn:active {
+    opacity: 0.65;
+}
+
+#fnDigiLockerBtn:disabled {
+    opacity: 0.6;
+}
+
+#fnDigiLockerStatus {
+    font-size: 11px;
+    color: #666;
+}
+
+/* Compact three-dot menu */
+.foodnati-menu{position:fixed;top:calc(17px + env(safe-area-inset-top));right:14px;z-index:99999;display:none}
+body.vehicle-active .foodnati-menu,body.location-active .foodnati-menu,body.details-active .foodnati-menu,body.final-active .foodnati-menu{display:block}
+.foodnati-menu-btn{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#24242b;font-size:21px;line-height:1;cursor:pointer;transition:transform .18s,background .18s}
+.foodnati-menu-btn:active{transform:scale(.9);background:#f3f3f3}
+.foodnati-menu-dropdown{position:absolute;right:0;top:36px;width:120px;padding:5px;background:#fff;border:1px solid #eee;border-radius:11px;box-shadow:0 8px 25px #0002;opacity:0;visibility:hidden;transform:translateY(-7px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.foodnati-menu-dropdown.open{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+.foodnati-logout-btn{width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:#d83247;text-align:left;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.foodnati-logout-btn:hover{background:#fff1f3}
+@media(prefers-reduced-motion:reduce){.foodnati-menu-btn,.foodnati-menu-dropdown{transition:none}}
+</style>
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="accept.css">
+<link rel="stylesheet" href="order.css">
+<link rel="stylesheet" href="earning.css">
+
+
+
+
+
+<style>
+/* Approved partner screen */
+#acceptedScreen[hidden]{display:none!important}
+#acceptedScreen:not([hidden]){position:fixed;inset:0;z-index:99991;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;text-align:center;font-family:'DM Sans',sans-serif;color:#20212a}
+#acceptedScreen h2{font-family:Fredoka,sans-serif;font-size:clamp(25px,6vw,34px);margin:0 0 14px}
+#acceptedScreen p{font-size:15px;line-height:1.6;margin:5px 0;color:#60646f}
+#acceptedLogout{margin-top:25px;border:0;background:none;color:#e82b65;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+/* Pending application: last screen, no onboarding steps */
+#accountCreatedScreen[hidden]{display:none!important}
+#accountCreatedScreen{position:fixed;inset:0;z-index:99990;background:#fff;color:#20212a;font-family:'DM Sans',sans-serif;overflow:auto}
+.account-created-header{position:relative;margin-top:calc(29px + env(safe-area-inset-top));height:62px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.account-created-header h1{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin:0}
+.account-created-logout{border:0;background:none;color:#e82b65;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.account-created-content{padding:25px 22px;text-align:center}
+.account-created-icon{width:75px;height:75px;margin:0 auto 15px}
+.account-created-icon svg{width:100%;height:100%}
+.account-created-icon .seal{transform-origin:center;animation:sealPop .5s ease-out both}
+.account-created-icon .tick{stroke-dasharray:55;stroke-dashoffset:55;animation:tickDraw .5s .35s ease-out forwards}
+.account-created-content h2{font-family:Fredoka,sans-serif;font-size:23px;margin:0 0 10px}
+.account-created-content p{font-size:14px;color:#626771;margin:8px 0}
+@keyframes sealPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tickDraw{to{stroke-dashoffset:0}}
+@media(max-width:375px){.account-created-icon{width:65px;height:65px}}
+@media(min-width:768px){.account-created-icon{width:90px;height:90px}}
+</style>
+<style>
+/* Instant visual restore; never show the login page while Firebase is checking. */
+html.fn-booting .login-page{visibility:hidden}
+#fnStartup{position:fixed;inset:0;z-index:999995;background:#fff;display:none;align-items:center;justify-content:center}
+html.fn-booting #fnStartup{display:flex}
+#fnStartup{flex-direction:column;gap:16px}
+#fnStartupError{display:none;text-align:center;font:14px Arial,sans-serif;color:#333;padding:0 24px}
+#fnStartupRetry{border:0;background:#e82b65;color:white;border-radius:10px;padding:10px 22px;font:600 14px Arial,sans-serif;margin-top:12px;cursor:pointer}
+html.fn-boot-error #fnStartup{display:flex}
+html.fn-boot-error #fnStartupError{display:block}
+html.fn-boot-error #loadingAnimation{display:none}
+#loadingAnimation{width:240px;height:60px;max-width:75vw;aspect-ratio:4/1;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#loadingAnimation svg{width:100%;height:100%;display:block}
+.fn-loading-letter{font-family:Fredoka,Arial,sans-serif;font-size:43px;font-weight:600;fill:#e82b65;animation:fnPulse 1.2s ease-in-out infinite alternate}
+.fn-loading-bar{transform-origin:left center;animation:fnBar 1.15s ease-in-out infinite alternate}
+@keyframes fnPulse{from{opacity:.55}to{opacity:1}}
+@keyframes fnBar{from{transform:scaleX(.18)}to{transform:scaleX(1)}}
+@media(max-width:375px){#loadingAnimation{width:200px;height:50px}}
+@media(min-width:768px){#loadingAnimation{width:280px;height:70px}}
+</style>
+<script>
+(function(){
+  // Only a remembered Firebase login is eligible for automatic restore.
+  // This flag is a visual hint, NOT authentication.
+  try { if(localStorage.getItem('foodnati_verified_session') === '1' || localStorage.getItem('foodnati_onboarding_step') === 'submitted' && localStorage.getItem('foodnati_session_mobile')) document.documentElement.classList.add('fn-booting'); } catch(e){}
+})();
+</script>
+</head>
+<body>
+<div id="fnStartup" role="status" aria-label="Loading Foodnati">
+  <div id="loadingAnimation" role="img" aria-label="Loading animation"></div>
+  <div id="fnStartupError" role="alert">Unable to restore your session. Please check your internet connection.<div><button id="fnStartupRetry" type="button" onclick="location.reload()">Retry</button></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script>
+(function(){
+  const encoded = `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`.replace(/\s/g, "");
+  async function startLoading(){
+    const container=document.getElementById('loadingAnimation');
+    if(!container) return;
+    try {
+      const bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const json=await new Response(stream).text();
+      const animationData=JSON.parse(json);
+      if(typeof lottie==='undefined') throw new Error('Lottie player not loaded');
+      lottie.loadAnimation({container,renderer:'svg',loop:true,autoplay:true,animationData});
+    } catch(error){console.error('Loading animation error:',error);}
+  }
+  startLoading();
+  // Network or Firebase SDK may stall; never leave the user on an endless loader.
+  if (document.documentElement.classList.contains('fn-booting')) {
+    setTimeout(() => {
+      if (document.documentElement.classList.contains('fn-booting')) {
+        document.documentElement.classList.remove('fn-booting');
+        document.documentElement.classList.add('fn-boot-error');
+      }
+    }, 18000);
+  }
+})();
+</script>
+<div class="foodnati-menu" id="foodnatiMenu">
+  <button type="button" class="foodnati-menu-btn" id="foodnatiMenuBtn" aria-label="More options" aria-expanded="false">&#8942;</button>
+  <div class="foodnati-menu-dropdown" id="foodnatiMenuDropdown">
+    <button type="button" class="foodnati-logout-btn" id="foodnatiLogoutBtn">Logout</button>
+  </div>
+</div>
+
+<main class="login-page"><div class="login-layout">
+<div class="image-section"><img src="1.png" alt="Foodnati Delivery Partner" class="delivery-image"></div>
+<section class="login-content">
+<div class="view" id="mobileView">
+<h1>Start delivering orders with <span>Foodnati</span></h1>
+<form id="mobileForm" novalidate>
+<label class="field-label" for="mobile">Enter your mobile number</label>
+<div class="mobile-box" id="mobileBox"><span class="country-code">+91</span><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required></div>
+<p class="error" id="mobileError" role="alert"></p>
+<p class="terms">By continuing, you agree to our <a href="#" onclick="return false">Terms &amp; Conditions</a> and <a href="#" onclick="return false">Privacy Policy</a></p>
+<button class="primary-btn" id="continueBtn" type="submit"><span>Continue</span></button>
+</form>
+</div>
+<div class="view" id="otpView" hidden>
+<h1>Verify <span>OTP</span></h1>
+<p class="otp-sub">Enter the 6-digit OTP sent to <strong id="sentNumber"></strong></p>
+<form id="otpForm" novalidate>
+<label class="field-label" for="otp0">Enter OTP</label>
+<div class="otp-boxes" id="otpBoxes">
+<input id="otp0" class="otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="OTP digit 1">
+<input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+<input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+<input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+<input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 5">
+<input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 6">
+</div>
+<p class="error" id="otpError" role="alert"></p>
+<div class="otp-actions"><button type="button" class="link-btn" id="changeNumber">Change number</button><div><button type="button" class="link-btn" id="resendBtn" disabled>Resend OTP</button> <span class="countdown" id="countdown"></span></div></div>
+<button type="submit" class="primary-btn otp-verify" id="verifyBtn"><span>Verify</span></button>
+</form>
+<div class="success" id="verifiedMessage" role="status">Mobile number verified successfully!</div>
+</div>
+</section></div></main>
+<div id="recaptcha-container"></div>
+
+
+<!-- Existing application with verification_status=pending -->
+<main id="accountCreatedScreen" hidden>
+  <header class="account-created-header">
+    <h1>Account Created</h1>
+    <button type="button" class="account-created-logout" id="accountCreatedLogout">Logout</button>
+  </header>
+  <section class="account-created-content">
+    <div class="account-created-icon" aria-label="Completed">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Success">
+        <path class="seal" fill="#20a45b" d="M50 4 59 9 69 7 76 15 86 17 89 27 97 34 95 44 99 54 93 63 93 74 83 80 78 90 67 90 58 97 48 93 38 97 30 89 20 88 16 78 7 72 9 61 3 52 8 42 6 32 15 25 18 15 29 14 36 6 46 9Z"/>
+        <path class="tick" d="M29 51 43 64 72 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Onboarding Completed</h2>
+    <p>We will verify your details.</p>
+    <p>Logout and staytune for upadtes</p>
+    <p>Thank you, Foodnati Team</p>
+    
+  </section>
+</main>
+
+<!-- SELECT VEHICLE SCREEN -->
+<main class="vehicle-screen" id="vehicleScreen" hidden>
+
+  <header class="vehicle-header">
+    <button class="vehicle-back" id="vehicleBack"
+            type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <h1 class="vehicle-title">Select your vehicle</h1>
+  </header>
+
+  <section class="vehicle-content">
+    <div class="vehicle-options">
+
+      <!-- 1. BIKE -->
+      <button class="vehicle-option" type="button"
+              data-vehicle="bike" aria-pressed="false">
+
+        <div class="vehicle-image-area">
+          <img src="building.webp"
+               class="vehicle-building" alt="">
+          <img src="bike.webp"
+               class="vehicle-rider" alt="Bike">
+        </div>
+
+        <div class="vehicle-card-bottom">
+          <span class="vehicle-info">
+            <span class="vehicle-name">Bike</span>
+          </span>
+          <span class="vehicle-radio"></span>
+        </div>
+      </button>
+
+      <!-- 2. CYCLE -->
+      <button class="vehicle-option" type="button"
+              data-vehicle="cycle" aria-pressed="false">
+
+        <div class="vehicle-image-area">
+          <img src="building.webp"
+               class="vehicle-building" alt="">
+          <img src="cycle.webp"
+               class="vehicle-rider" alt="Cycle">
+        </div>
+
+        <div class="vehicle-card-bottom">
+          <span class="vehicle-info">
+            <span class="vehicle-name">Cycle</span>
+          </span>
+          <span class="vehicle-radio"></span>
+        </div>
+      </button>
+
+      <!-- 3. ELECTRIC SCOOTER -->
+      <button class="vehicle-option" type="button"
+              data-vehicle="electric-scooter" aria-pressed="false">
+
+        <div class="vehicle-image-area">
+          <img src="building.webp"
+               class="vehicle-building" alt="">
+          <img src="electric.webp"
+               class="vehicle-rider" alt="Electric Scooter">
+        </div>
+
+        <div class="vehicle-card-bottom">
+          <span class="vehicle-info">
+            <span class="vehicle-name">Electric Scooter</span>
+          </span>
+          <span class="vehicle-radio"></span>
+        </div>
+      </button>
+
+      <!-- 4. NO VEHICLE -->
+     
+<!-- 4. NO VEHICLE -->
+<button class="vehicle-option" type="button"
+        data-vehicle="no-vehicle" aria-pressed="false">
+
+  <div class="vehicle-image-area">
+    <img src="nh.webp"
+         class="vehicle-rider"
+         alt="No Vehicle">
+  </div>
+
+  <div class="vehicle-card-bottom">
+    <span class="vehicle-info">
+      <span class="vehicle-name">
+        I don't have a vehicle
+      </span>
+      <span class="vehicle-desc">
+        No vehicle? Still want To help 
+      </span>
+    </span>
+    <span class="vehicle-radio"></span>
+  </div>
+
+</button>
+
+    </div>
+  </section>
+
+  <footer class="vehicle-footer">
+    <button class="vehicle-next" id="vehicleNext"
+            type="button" disabled>
+      Next
+    </button>
+  </footer>
+
+</main>
+
+<!-- ADD INSIDE HEAD -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- SELECT LOCATION SCREEN -->
+<main class="location-screen" id="locationScreen" hidden>
+
+  <header class="location-header">
+    <button type="button" class="location-back"
+            id="locationBack" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h1>Select your location</h1>
+  </header>
+
+  <section class="location-content">
+
+    <label class="location-label" for="locationSearch">
+      Search your location
+    </label>
+
+    <div class="location-search-box">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-4-4"/>
+      </svg>
+
+      <input
+        id="locationSearch"
+        type="search"
+        placeholder="Search For Location..."
+        autocomplete="off"
+        spellcheck="false">
+
+      <span id="locationSpinner"
+            class="location-spinner"
+            role="status"
+            aria-label="Searching"
+            hidden></span>
+    </div>
+
+    <div id="locationSuggestions"
+         class="location-suggestions"></div>
+
+    <p id="locationStatus" class="location-status"></p>
+
+    <div id="locationStoreSection" hidden>
+
+      <h2 class="location-section-title">
+        Available delivery stores
+      </h2>
+
+      <div id="storeLoading" class="store-loading"
+           role="status" aria-label="Loading stores" hidden>
+        <span class="store-spinner"></span>
+      </div>
+
+      <div id="storeResults" class="store-results"></div>
+
+      <p id="storeMessage" class="store-message"></p>
+
+    </div>
+  </section>
+
+  <footer class="location-footer">
+    <button type="button" id="locationNext"
+            class="location-next" disabled>
+      Next
+    </button>
+  </footer>
+
+</main>
+
+<!-- FOODNATI PARTNER DETAILS -->
+<main class="details-screen" id="detailsScreen" hidden>
+
+  <!-- FIXED HEADER -->
+  <header class="details-header">
+    <button type="button" id="detailsBack"
+            class="details-back" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h1>Partner Details</h1>
+  </header>
+
+  <section class="details-content">
+
+    <!-- 1. AADHAAR DETAILS -->
+    <div class="details-panel" id="aadhaarPanel">
+
+      <div class="details-image-box">
+        <img src="adhar.webp"
+             alt="Aadhaar Details"
+             class="details-top-image">
+      </div>
+
+      <h2>Aadhaar Details</h2>
+      <p>Enter your details as per your Aadhaar card.</p>
+
+      <label class="details-label" for="aadhaarName">
+        Full Name
+      </label>
+      <input
+        type="text"
+        id="aadhaarName"
+        class="details-input"
+        autocomplete="name"
+        placeholder="Name as per Aadhaar">
+
+      <label class="details-label" for="aadhaarNumber">
+        Aadhaar Number
+      </label>
+      <input
+        type="text"
+        id="aadhaarNumber"
+        class="details-input"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="12"
+        placeholder="Enter 12-digit Aadhaar number">
+<div class="fn-digilocker-wrap">
+    <button type="button" id="fnDigiLockerBtn">
+        <i class="fa-solid fa-shield-halved"></i>
+        Verify with DigiLocker
+    </button>
+
+    <span id="fnDigiLockerStatus" role="status"></span>
+</div>
+    </div>
+
+    <!-- 2. BANK DETAILS -->
+   
+<!-- BANK DETAILS -->
+<div class="details-panel" id="bankPanel" hidden>
+
+  <!-- TOP BANK IMAGE -->
+  
+<!-- FOODNATI AUTO SCROLLING IMAGES -->
+<div class="foodnati-image-ticker">
+  <div class="foodnati-ticker-track">
+
+    <!-- ORIGINAL 6 IMAGES -->
+    <div class="foodnati-ticker-group">
+      <img src="scroll1.webp" alt="Foodnati 1">
+      <img src="scroll2.webp" alt="Foodnati 2">
+      <img src="scroll3.webp" alt="Foodnati 3">
+      <img src="scroll4.webp" alt="Foodnati 4">
+      <img src="scroll5.webp" alt="Foodnati 5">
+      <img src="scroll6.webp" alt="Foodnati 6">
+    </div>
+
+    <!-- DUPLICATE FOR SMOOTH INFINITE SCROLL -->
+    <div class="foodnati-ticker-group" aria-hidden="true">
+      <img src="scroll1.webp" alt="">
+      <img src="scroll2.webp" alt="">
+      <img src="scroll3.webp" alt="">
+      <img src="scroll4.webp" alt="">
+      <img src="scroll5.webp" alt="">
+      <img src="scroll6.webp" alt="">
+    </div>
+
+  </div>
+</div>
+
+
+  <h2>Bank Details</h2>
+  <p>Enter your bank details to receive payments.</p>
+
+  <label class="details-label" for="bankHolder">
+    Account Holder Name
+  </label>
+  <input
+    id="bankHolder"
+    class="details-input"
+    type="text"
+    placeholder="Enter account holder name">
+
+  <label class="details-label" for="bankName">
+    Bank Name
+  </label>
+  <input
+    id="bankName"
+    class="details-input"
+    type="text"
+    placeholder="Enter bank name">
+
+  <label class="details-label" for="bankAccount">
+    Account Number
+  </label>
+  <input
+    id="bankAccount"
+    class="details-input"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="Enter account number">
+
+  <label class="details-label" for="bankConfirm">
+    Confirm Account Number
+  </label>
+  <input
+    id="bankConfirm"
+    class="details-input"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="Re-enter account number">
+
+  <label class="details-label" for="bankIFSC">
+    IFSC Code
+  </label>
+  <input
+    id="bankIFSC"
+    class="details-input"
+    type="text"
+    maxlength="11"
+    placeholder="Enter IFSC code">
+
+</div>
+
+
+    <!-- 3. PROFILE PHOTO -->
+   
+<!-- PROFILE PHOTOS -->
+<div class="details-panel" id="photoPanel" hidden>
+
+  <h2 class="profile-page-title">Profile Photos</h2>
+
+  <!-- SELFIE DROPDOWN -->
+  <div class="profile-upload-card">
+
+    <button type="button"
+            class="profile-dropdown-toggle"
+            aria-expanded="true"
+            aria-controls="selfieDropdown"
+            onclick="toggleProfileDropdown('selfieDropdown', this)">
+
+      <span>1. Take a picture of yourself</span>
+      <span class="profile-chevron"></span>
+    </button>
+
+    <div class="profile-dropdown-content" id="selfieDropdown">
+
+      <img id="profilePreview"
+           class="profile-upload-preview"
+           alt="Your selfie"
+           hidden>
+
+      <button type="button"
+              class="profile-take-button"
+              id="takeSelfieBtn">
+        Take Selfie
+      </button>
+
+      <input id="profilePhoto"
+             type="file"
+             accept="image/*"
+             capture="user"
+             hidden>
+    </div>
+
+  </div>
+
+  <!-- VEHICLE DROPDOWN -->
+  <div class="profile-upload-card" id="vehiclePhotoSection">
+
+    <button type="button"
+            class="profile-dropdown-toggle"
+            aria-expanded="false"
+            aria-controls="vehicleDropdown"
+            onclick="toggleProfileDropdown('vehicleDropdown', this)">
+
+      <span id="vehiclePhotoTitle">
+        2. Take a picture with your vehicle
+      </span>
+
+      <span class="profile-chevron"></span>
+    </button>
+
+    <div class="profile-dropdown-content"
+         id="vehicleDropdown"
+         hidden>
+
+      <img id="vehiclePhotoPreview"
+           class="profile-upload-preview"
+           alt="Your vehicle photo"
+           hidden>
+
+      <button type="button"
+              class="profile-take-button"
+              id="takeVehiclePhotoBtn">
+        Take Vehicle Photo
+      </button>
+
+      <input id="vehiclePhoto"
+             type="file"
+             accept="image/*"
+             capture="environment"
+             hidden>
+    </div>
+
+  </div>
+
+  <!-- BIKE RC PHOTO -->
+  <div class="profile-upload-card" id="rcPhotoSection" hidden>
+    <button type="button" class="profile-dropdown-toggle"
+            aria-expanded="false" aria-controls="rcDropdown"
+            onclick="toggleProfileDropdown('rcDropdown', this)">
+      <span>3. Upload Bike RC Photo</span>
+      <span class="profile-chevron"></span>
+    </button>
+    <div class="profile-dropdown-content" id="rcDropdown" hidden>
+      <img id="rcPhotoPreview" class="profile-upload-preview" alt="Bike RC" hidden>
+      <button type="button" class="profile-take-button" id="takeRcPhotoBtn">Take RC Photo</button>
+      <input id="rcPhoto" type="file" accept="image/*" capture="environment" hidden>
+    </div>
+  </div>
+
+  <!-- DRIVING LICENCE PHOTO -->
+  <div class="profile-upload-card" id="licencePhotoSection" hidden>
+    <button type="button" class="profile-dropdown-toggle"
+            aria-expanded="false" aria-controls="licenceDropdown"
+            onclick="toggleProfileDropdown('licenceDropdown', this)">
+      <span>4. Upload Driving Licence Photo</span>
+      <span class="profile-chevron"></span>
+    </button>
+    <div class="profile-dropdown-content" id="licenceDropdown" hidden>
+      <img id="licencePhotoPreview" class="profile-upload-preview" alt="Driving licence" hidden>
+      <button type="button" class="profile-take-button" id="takeLicencePhotoBtn">Take Licence Photo</button>
+      <input id="licencePhoto" type="file" accept="image/*" capture="environment" hidden>
+    </div>
+  </div>
+
+</div>
+
+<!-- FULL SCREEN PHOTO GUIDELINES -->
+<div id="photoGuidelinesPopup"
+     class="photo-guidelines-overlay"
+     hidden>
+
+  <div class="photo-guidelines-modal">
+
+   <img
+  id="photoGuidelinesImage"
+  src="selfie-guidelines.webp"
+  alt="Photo Guidelines"
+  class="photo-guidelines-img">
+    <button
+      type="button"
+      id="photoGuidelinesUnderstood">
+      Understood
+    </button>
+
+  </div>
+
+</div>
+
+    <p id="detailsError"
+       class="details-error"
+       role="alert"></p>
+
+  </section>
+
+
+
+  <!-- FIXED NEXT BUTTON -->
+  <footer class="details-footer">
+    <button type="button" id="detailsNext">
+      Next
+    </button>
+  </footer>
+
+</main>
+
+
+<main id="finalScreen" class="final-screen" hidden>
+
+  <header class="final-header">
+    <button type="button" id="finalBackBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <h2>Almost Done!</h2>
+  </header>
+
+  <div class="final-scroll-content">
+
+    <!-- GREEN FLEX BANNERS -->
+    <div class="final-banner-slider">
+      <div class="final-banner-track" id="finalBannerTrack">
+
+        <!-- BANNER 1: IMAGE ONLY -->
+        <div class="final-banner-slide">
+          <img src="banner1.png" alt="Foodnati delivery partner">
+        </div>
+
+        <!-- BANNER 2: TEXT ABOVE IMAGE -->
+        <div class="final-banner-slide">
+          <h3>You will get a T-shirt and bag</h3>
+          <img src="banner2.png" alt="Foodnati T-shirt and bag">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-banner-dots">
+      <span class="active"></span>
+      <span></span>
+    </div>
+
+    <!-- HOME ADDRESS ONLY -->
+    <section class="final-address-section">
+      <h3>Enter your home address</h3>
+      <p>Provide your residential address below.</p>
+
+      <label for="homeHouseNumber">House / Flat Number</label>
+      <input
+        type="text"
+        id="homeHouseNumber"
+        placeholder="Enter house or flat number"
+      >
+
+      <label for="homeBuildingName">Building Name (Optional)</label>
+      <input
+        type="text"
+        id="homeBuildingName"
+        placeholder="Enter building name"
+      >
+
+      <label for="homeStreetName">Street / Road Name</label>
+      <input
+        type="text"
+        id="homeStreetName"
+        placeholder="Enter street name"
+      >
+
+      <label for="homeLandmark">Landmark (Optional)</label>
+      <input
+        type="text"
+        id="homeLandmark"
+        placeholder="Nearby landmark"
+      >
+
+      <label for="homeArea">Area / Village</label>
+      <input
+        type="text"
+        id="homeArea"
+        placeholder="Enter area or village"
+      >
+
+      <label for="homeCity">City / Town</label>
+      <input
+        type="text"
+        id="homeCity"
+        placeholder="Enter city or town"
+      >
+
+      <label for="homeDistrict">District</label>
+      <input
+        type="text"
+        id="homeDistrict"
+        placeholder="Enter district"
+      >
+
+      <label for="homeState">State</label>
+      <input
+        type="text"
+        id="homeState"
+        placeholder="Enter state"
+      >
+
+      <label for="homePincode">PIN Code</label>
+      <input
+        type="text"
+        id="homePincode"
+        placeholder="6-digit PIN code"
+        inputmode="numeric"
+        maxlength="6"
+      >
+    </section>
+
+  </div>
+
+  <footer class="final-footer">
+    <label class="upload-consent">
+  <input type="checkbox" id="uploadConsent">
+  <span>By continuing, I agree to upload my details.</span>
+</label>
+
+    
+<button type="button" id="submitBtn" class="foodnati-submit">
+  <span class="submit-progress-fill"></span>
+  <span class="submit-label">Submit</span>
+</button>
+
+  </footer>
+
+</main>
+
+
+
+
+<section id="acceptedScreen" hidden>
+
+  <header class="accepted-navbar">
+
+    <!-- LEFT SIDE: ON/OFF -->
+    <div class="accepted-status">
+
+      <button
+        type="button"
+        id="acceptedOnlineToggle"
+        class="accepted-toggle"
+        role="switch"
+        aria-checked="false"
+        aria-label="Go online">
+        <span class="accepted-toggle-knob"></span>
+      </button>
+
+      <span id="acceptedStatusText">Offline</span>
+
+    </div>
+<div class="fn-nav-right">
+    <!-- RIGHT SIDE: SMALL SOS -->
+    <button
+      type="button"
+      id="acceptedSOS"
+      class="accepted-sos">
+      SOS
+    </button>
+
+<!-- TOP NAV PROFILE PHOTO -->
+<button type="button" class="fn-nav-profile" id="fnNavProfileBtn">
+  <img
+    id="fnNavProfilePhoto"
+    src=""
+    alt="Partner Profile"
+  >
+  <i class="fa-solid fa-user" id="fnNavProfileFallback"></i>
+</button>
+</div>
+  </header>
+
+
+<div class="accepted-body">
+
+  <!-- HOME PAGE -->
+
+<div id="acceptedHomePage" class="accepted-page active">
+    
+    <!-- on duty --> 
+    
+    
+
+<!-- ONLINE MAP + DRAGGABLE SHEET -->
+<div id="fnOnlineMapSection">
+
+  <!-- MAP -->
+  <div id="fnDeliveryLiveMap"></div>
+
+  <!-- BOTTOM SHEET -->
+  <div id="fnMapBottomSheet">
+
+    <!-- ARROW HANDLE -->
+    <button
+      type="button"
+      id="fnMapSheetHandle"
+      aria-label="Expand order panel"
+      aria-expanded="false"
+    >
+      <svg
+        id="fnMapSheetArrow"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 15 6-6 6 6"/>
+      </svg>
+    </button>
+
+    <!-- SHEET CONTENT -->
+    <div class="fn-map-sheet-content">
+
+  <div class="fn-waiting-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <h3>Waiting for orders</h3>
+
+</div>
+  </div>
+
+</div>
+
+    
+    
+    
+    
+    
+    
+    
+     <!-- on duty end --> 
+    
+    
+    
+<div id="fnHomeOfflineContent">
+  <div id="fnHomeBanner">
+    <img src="banner11.jpeg" alt="Foodnati Banner">
+  </div>
+
+
+<div id="fnBreakingNews">
+  <div class="fn-breaking-text">
+    Earn up to ₹1,000/day by staying on duty!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Stay Online and Earn More with Foodnati!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    More Deliveries, More Earnings!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Complete Orders on Time and Boost Your Earnings!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Your Next Delivery Could Be Just Around the Corner!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Deliver More, Earn More, Grow with Foodnati!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Every Successful Delivery Counts!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+    Stay Active and Make the Most of Your Duty Hours!
+    &nbsp;&nbsp;&nbsp; ★ &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+
+
+<!-- OFFLINE HOME SECTION -->
+
+<!-- OFFLINE HOME SECTION -->
+<div id="fnHomeOffline">
+
+  <img
+    src="off.webp"
+    alt="Foodnati Offline"
+    class="fn-offline-image"
+  >
+
+  <h2 class="fn-offline-title">
+    You are Offline
+  </h2>
+
+  <p class="fn-offline-description">
+    Start your duty to get orders
+  </p>
+
+</div>
+</div>
+
+
+
+</div>
+
+
+  <!-- EARNINGS PAGE -->
+  <!-- EARNINGS PAGE -->
+
+<div id="acceptedEarningsPage" class="accepted-page">
+
+  <!-- =====================================
+       DAY / WEEK / MONTH FILTERS
+  ====================================== -->
+
+  <div class="fn-earnings-filter-box">
+
+    <div class="fn-earnings-filters">
+
+      <button
+        type="button"
+        class="fn-earnings-filter active"
+        data-earnings-filter="day"
+      >
+        Day
+      </button>
+
+      <button
+        type="button"
+        class="fn-earnings-filter"
+        data-earnings-filter="week"
+      >
+        Week
+      </button>
+
+      <button
+        type="button"
+        class="fn-earnings-filter"
+        data-earnings-filter="month"
+      >
+        Month
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       EARNINGS CARD
+       DAY / WEEK / MONTH
+  ====================================== -->
+
+  <div
+    id="fnDayEarningsCard"
+    class="fn-day-earnings-card"
+  >
+
+    <!-- DATE / WEEK / MONTH -->
+
+    <div class="fn-day-date-wrap">
+
+      <button
+        type="button"
+        id="fnDayDateButton"
+        class="fn-day-date-button"
+      >
+
+        <i class="fa-regular fa-calendar"></i>
+
+        <span id="fnDayDateText"></span>
+
+        <i class="fa-solid fa-chevron-down"></i>
+
+      </button>
+
+
+      <!-- DAY CALENDAR -->
+
+      <input
+        type="date"
+        id="fnDayDatePicker"
+        class="fn-day-date-picker"
+      >
+
+
+      <!-- WEEK DATE SELECTOR -->
+
+      <input
+        type="date"
+        id="fnWeekDatePicker"
+        class="fn-day-date-picker"
+        hidden
+      >
+
+
+      <!-- MONTH SELECTOR -->
+
+      <input
+        type="month"
+        id="fnMonthDatePicker"
+        class="fn-day-date-picker"
+        hidden
+      >
+
+    </div>
+
+
+    <!-- =====================================
+         TOTAL EARNINGS + ARROWS
+    ====================================== -->
+
+    <div class="fn-day-earnings-row">
+
+      <!-- PREVIOUS -->
+
+      <button
+        type="button"
+        id="fnDayPrevious"
+        class="fn-day-arrow"
+        aria-label="Previous period"
+      >
+
+        <i class="fa-solid fa-chevron-left"></i>
+
+      </button>
+
+
+      <!-- TOTAL EARNINGS -->
+
+      <div class="fn-day-earnings-center">
+
+        <span class="fn-day-earnings-label">
+          Total Earnings
+        </span>
+
+        <span
+          id="fnDayEarningsAmount"
+          class="fn-day-earnings-amount"
+        >
+          ₹0.00
+        </span>
+
+      </div>
+
+
+      <!-- NEXT -->
+
+      <button
+        type="button"
+        id="fnDayNext"
+        class="fn-day-arrow"
+        aria-label="Next period"
+      >
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       TOTAL ORDERS + DELIVERY TIME
+       DAY / WEEK / MONTH
+  ====================================== -->
+
+  <div
+    class="fn-day-stats"
+    id="fnDayStats"
+  >
+
+    <!-- TOTAL ORDERS -->
+
+    <div class="fn-day-stat">
+
+      <span>
+        Total Orders
+      </span>
+
+      <strong id="fnDayOrderCount">
+        0
+      </strong>
+
+    </div>
+
+
+    <!-- DELIVERY TIME -->
+
+    <div class="fn-day-stat">
+
+      <span>
+        Delivery Time
+      </span>
+
+      <strong id="fnDayDeliveryTime">
+        0 min
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       ORDER EARNINGS
+       DAY / WEEK / MONTH
+  ====================================== -->
+
+  <div
+    class="fn-order-earnings"
+    id="fnOrderEarnings"
+  >
+
+    <button
+      type="button"
+      class="fn-order-earnings-header"
+      id="fnOrderEarningsToggle"
+      aria-expanded="false"
+      aria-controls="fnOrderEarningsDetails"
+    >
+
+      <!-- LEFT -->
+
+      <span class="fn-order-earnings-title">
+        Order Earnings
+      </span>
+
+
+      <!-- RIGHT -->
+
+      <span class="fn-order-earnings-right">
+
+        <strong id="fnOrderEarningsAmount">
+          ₹0.00
+        </strong>
+
+        <i class="fa-solid fa-chevron-down"></i>
+
+      </span>
+
+    </button>
+
+
+    <!-- ORDER ID + EARNING DROPDOWN -->
+
+    <div
+      class="fn-order-earnings-details"
+      id="fnOrderEarningsDetails"
+      hidden
+    >
+
+      <div id="fnOrderEarningsList"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       INCENTIVES
+       WEEK / MONTH ONLY
+  ====================================== -->
+
+  <div
+    class="fn-incentives-box"
+    id="fnIncentivesBox"
+    hidden
+  >
+
+    <!-- LEFT -->
+
+    <span class="fn-incentives-title">
+      Incentives
+    </span>
+
+
+    <!-- RIGHT -->
+
+    <strong
+      class="fn-incentives-amount"
+      id="fnIncentivesAmount"
+    >
+      ₹0.00
+    </strong>
+
+  </div>
+
+
+  <!-- =====================================
+       OTHER EARNINGS
+       WEEK / MONTH ONLY
+  ====================================== -->
+
+  <div
+    class="fn-extra-earnings-row"
+    id="fnOtherEarningsRow"
+    hidden
+  >
+
+    <!-- LEFT -->
+
+    <span class="fn-extra-earnings-title">
+      Other Earnings
+    </span>
+
+
+    <!-- RIGHT -->
+
+    <strong
+      class="fn-extra-earnings-amount"
+      id="fnOtherEarningsAmount"
+    >
+      ₹0.00
+    </strong>
+
+  </div>
+
+</div>
+
+
+  <!-- MY PROFILE PAGE -->
+  
+<!-- FOODNATI DELIVERY PARTNER PROFILE -->
+
+<div id="acceptedProfilePage" class="accepted-page">
+
+  <div class="fn-profile">
+
+    <!-- FULL WIDTH GREEN HEADER -->
+    <div class="fn-profile-header">
+
+      <!-- LEFT SIDE DETAILS -->
+      <div class="fn-profile-info">
+
+        <h2 id="acceptedProfileName">
+          Partner
+        </h2>
+
+        <p id="acceptedProfileMobile">
+          Mobile: --
+        </p>
+
+        <p id="acceptedProfileId">
+          Partner ID: --
+        </p>
+<p id="acceptedProfileStore" class="fn-profile-store"></p>
+      </div>
+
+      <!-- RIGHT SIDE PHOTO -->
+      <div class="fn-profile-avatar">
+
+        <div
+          id="fnAvatarLoader"
+          class="fn-avatar-loader"
+          style="display:none;">
+        </div>
+
+        <img
+          id="acceptedProfilePhoto"
+          alt="Partner Photo"
+          style="display:none;"
+        >
+
+      </div>
+
+    </div>
+
+  </div>
+  
+  
+<!-- MY ATTENDANCE -->
+<div class="fn-profile-menu">
+      <h3 class="fn-settings-heading">Reports</h3>
+
+ 
+<button
+  type="button"
+  id="fnMyAttendanceBtn"
+  class="fn-profile-menu-item"
+  data-profile-action="attendance"
+>
+  <i class="fa-regular fa-calendar-check fn-profile-menu-icon"></i>
+
+  <span class="fn-profile-menu-title">
+    My Attendance
+  </span>
+
+  <i class="fa-solid fa-chevron-right fn-profile-arrow"></i>
+</button>
+
+  
+<!-- BANK DETAILS -->
+
+<button
+  type="button"
+  id="fnBankDetailsBtn"
+  class="fn-profile-menu-item"
+  data-profile-action="bank-details"
+>
+  <i class="fa-solid fa-building-columns fn-profile-menu-icon"></i>
+
+  <span class="fn-profile-menu-title">
+    Bank Details
+  </span>
+
+  <i class="fa-solid fa-chevron-right fn-profile-arrow"></i>
+</button>
+
+
+<!-- ORDERS DETAILS -->
+
+<button
+  type="button"
+  id="fnOrdersDetailsBtn"
+  class="fn-profile-menu-item"
+  data-profile-action="orders-details"
+>
+  <i class="fa-solid fa-clipboard-list fn-profile-menu-icon"></i>
+
+  <span class="fn-profile-menu-title">
+    Orders Details
+  </span>
+
+  <i class="fa-solid fa-chevron-right fn-profile-arrow"></i>
+</button>
+
+
+
+<!-- APP SETTINGS HEADING -->
+<h3 class="fn-settings-heading fn-app-settings-heading">
+  App Settings
+</h3>
+
+<!-- OTHER INFORMATION -->
+<button
+  type="button"
+  class="fn-profile-menu-item"
+  data-profile-action="other-information"
+>
+  <i class="fa-solid fa-circle-info fn-profile-menu-icon"></i>
+
+ <span id="foodnatiOtherInfo" class="fn-profile-menu-title">
+  Other Information
+</span>
+
+  <i class="fa-solid fa-chevron-right fn-profile-arrow"></i>
+</button>
+
+<!-- LOCATION SETTINGS -->
+
+<button
+  type="button"
+  id="fnLocationSettingsBtn"
+  class="fn-profile-menu-item"
+  data-profile-action="location-settings"
+>
+  <i class="fa-solid fa-location-dot fn-profile-menu-icon"></i>
+
+  <span class="fn-profile-menu-title">
+    Location Settings
+  </span>
+
+  <i class="fa-solid fa-chevron-right fn-profile-arrow"></i>
+</button>
+
+<button
+  type="button"
+  class="fn-profile-menu-item fn-feedback-item"
+  data-profile-action="rate-app"
+>
+  <span class="fn-feedback-text">
+    <span class="fn-feedback-title">
+      Got feedback? Let us know
+    </span>
+
+    <span class="fn-feedback-subtitle">
+      Rate on App Store
+    </span>
+  </span>
+
+  <img
+    src="rate.png"
+    alt="Rate Foodnati"
+    class="fn-feedback-image"
+  >
+</button>
+
+
+
+<!-- LOGOUT -->
+<button
+  type="button"
+  class="fn-profile-logout"
+  data-profile-action="logout"
+>
+  Logout
+</button>
+
+</div>
+
+<!-- FEEDBACK - SAME AS SETTINGS BUTTONS -->
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+  <button type="button" id="acceptedLogout" hidden>
+    Logout
+  </button>
+
+
+
+
+
+<nav class="accepted-bottom-nav">
+
+  <button class="bottom-nav-item active"
+          data-page="home" type="button">
+    <img src="accept/home.png" alt="Home">
+    <span>Home</span>
+  </button>
+
+  <button class="bottom-nav-item"
+          data-page="earnings" type="button">
+    <img src="accept/income.png" alt="Earnings">
+    <span>Earnings</span>
+  </button>
+
+  <button class="bottom-nav-item"
+          data-page="profile" type="button">
+    <img src="accept/profile.png" alt="My Profile">
+    <span>Profile</span>
+  </button>
+
+</nav>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"
+        onload="console.log('Supabase CDN loaded')"
+        onerror="console.error('Supabase CDN failed to load')">
+</script>
+
+<script>
+(function () {
+    const SUPABASE_URL =
+        "https://gnnyyszoukepgyexuhyd.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_NPHZVqReCWUjiusftCXcfQ_v6dQshQJ";
+
+    if (!window.supabase ||
+        typeof window.supabase.createClient !== "function") {
+        console.error("Supabase library not available");
+        return;
+    }
+
+    window.supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    console.log("Foodnati Supabase initialized successfully");
+})();
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const screen = document.getElementById("vehicleScreen");
+  const options = document.querySelectorAll(".vehicle-option");
+  const nextBtn = document.getElementById("vehicleNext");
+  const backBtn = document.getElementById("vehicleBack");
+
+  const KEY = "foodnati_delivery_vehicle";
+
+  const validVehicles = [
+    "bike",
+    "cycle",
+    "electric-scooter",
+    "no-vehicle"
+  ];
+
+  let selected = localStorage.getItem(KEY) || "";
+
+  // Check saved vehicle
+  if (!validVehicles.includes(selected)) {
+    selected = "";
+  }
+
+  // Update selected card and Next button
+  function render() {
+    options.forEach(option => {
+      const active = option.dataset.vehicle === selected;
+
+      option.classList.toggle("selected", active);
+      option.setAttribute("aria-pressed", String(active));
+    });
+
+    nextBtn.disabled = !selected;
+  }
+
+  // Show vehicle screen after Firebase OTP verification
+  function showVehicle() {
+    document.body.classList.remove("otp-active");
+    document.body.classList.add("vehicle-active");
+
+    screen.hidden = false;
+
+    render();
+  }
+
+  // Firebase login success / restored session: resume last onboarding screen.
+  window.addEventListener("foodnati:delivery-login", event => {
+      const accepted =
+  String(event.detail.verificationStatus || "")
+    .toLowerCase() === "accepted";
+    if (!event.detail?.verified) return;
+
+    // Database-confirmed pending status takes priority over saved draft.
+    const pending = event.detail.applicationSubmitted === true &&
+      String(event.detail.verificationStatus || '').toLowerCase() === 'pending';
+    const step = pending ? 'submitted' :
+      (event.detail.savedStep !== 'submitted' ? event.detail.savedStep : 'vehicle') || 'vehicle';
+    const loginPage = document.querySelector(".login-page");
+    if (loginPage) loginPage.hidden = true;
+
+    ["vehicleScreen", "locationScreen", "detailsScreen", "finalScreen", "accountCreatedScreen", "acceptedScreen"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
+    document.body.classList.remove(
+      "otp-active", "vehicle-active", "location-active", "details-active", "final-active", "account-created-active"
+    );
+
+    if (accepted) {
+      document.getElementById("acceptedScreen").hidden = false;
+    } else if (pending) {
+      document.getElementById("accountCreatedScreen").hidden = false;
+      document.body.classList.add("account-created-active");
+    } else if (step === "location") {
+      document.getElementById("locationScreen").hidden = false;
+      document.body.classList.add("location-active");
+    } else if (["aadhaar", "bank", "photos", "final"].includes(step)) {
+      window.dispatchEvent(new CustomEvent("foodnati:restore-details", {
+        detail: { step }
+      }));
+    } else {
+      showVehicle();
+    }
+    window.scrollTo(0, 0);
+  });
+
+  // Select vehicle
+  options.forEach(option => {
+    option.addEventListener("click", () => {
+      const vehicle = option.dataset.vehicle;
+
+      if (!validVehicles.includes(vehicle)) return;
+
+      selected = vehicle;
+
+      // Save selected vehicle
+      localStorage.setItem(KEY, selected);
+
+      render();
+    });
+  });
+
+  // Next button
+  nextBtn.addEventListener("click", () => {
+    if (!selected) return;
+
+    window.dispatchEvent(
+      new CustomEvent("foodnati:vehicle-selected", {
+        detail: {
+          vehicle: selected
+        }
+      })
+    );
+
+    console.log("Selected vehicle:", selected);
+  });
+
+
+
+
+
+  // Initial selection
+  render();
+
+})();
+
+function toggleProfileDropdown(id, button) {
+  const content = document.getElementById(id);
+  const isOpen = !content.hidden;
+
+  content.hidden = isOpen;
+  button.setAttribute("aria-expanded", String(!isOpen));
+}
+
+</script>
+<script src="porders.js"></script>
+<script src="others.js"></script>
+<script src="stores.js"></script>
+<script src="documents.js"></script>
+<script src="digilocker.js"></script>
+<script src="draft.js"></script>
+<script src="order.js"></script>
+<script src="bank.js"></script>
+<script src="locationsettings.js"></script>
+
+<script src="attandance.js"></script>
+<script src="earning.js"></script>
+<script src="login.js"></script>
+
+<script src="submit.js"></script>
+
+
+<script src="accepted.js?v=2"></script>
+<script>
+(() => {
+  'use strict';
+
+  const menu = document.getElementById('foodnatiMenu');
+  const toggle = document.getElementById('foodnatiMenuBtn');
+  const dropdown = document.getElementById('foodnatiMenuDropdown');
+  const logout = document.getElementById('foodnatiLogoutBtn');
+
+  if (!menu || !toggle || !dropdown || !logout) {
+    console.error('Foodnati logout menu elements missing');
+    return;
+  }
+
+  document.getElementById('accountCreatedLogout')?.addEventListener('click', () => logout.click());
+  document.getElementById('acceptedLogout')?.addEventListener('click', () => logout.click());
+
+  // CLOSE MENU
+  function closeMenu() {
+    dropdown.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  // THREE DOT MENU TOGGLE
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+
+    const isOpen = dropdown.classList.toggle('open');
+
+    toggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+  });
+
+  // CLOSE WHEN CLICKING OUTSIDE
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  // CLOSE ON ESCAPE
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  // FIREBASE LOGOUT + CLEAR ALL SAVED DATA
+  logout.addEventListener('click', async () => {
+    closeMenu();
+
+    logout.disabled = true;
+    logout.textContent = 'Logging out...';
+
+    try {
+      // 1. Firebase sign out
+      if (typeof window.foodnatiFirebaseLogout === 'function') {
+        await window.foodnatiFirebaseLogout();
+      } else {
+        // Fallback for existing Firebase compat login.js
+        const fb = window.firebase;
+
+        const app =
+          fb?.apps?.find(
+            a => a.name === 'foodnati-delivery-otp'
+          ) ||
+          (fb?.apps?.length === 1 ? fb.apps[0] : null);
+
+        if (!app || typeof app.auth !== 'function') {
+          throw new Error('Firebase auth unavailable');
+        }
+
+        await app.auth().signOut();
+      }
+
+      // 2. Clear saved draft and photos
+      if (typeof window.foodnatiClearDraft === 'function') {
+        await window.foodnatiClearDraft();
+      } else {
+        console.warn(
+          'foodnatiClearDraft unavailable; IndexedDB cleanup not confirmed'
+        );
+      }
+
+      // 3. Clear local storage
+      localStorage.clear();
+
+      // 4. Clear session storage
+      sessionStorage.clear();
+
+      // 5. Reload to mobile login screen
+      window.location.reload();
+
+    } catch (error) {
+      console.error('Foodnati logout failed:', error);
+
+      alert('Logout failed. Please try again.');
+
+      logout.disabled = false;
+      logout.textContent = 'Logout';
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>

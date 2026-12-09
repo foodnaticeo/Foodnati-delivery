@@ -1,0 +1,1105 @@
+
+/* ==========================================
+   FOODNATI - NEW ORDER DETAILS
+   INCREASED FONT SIZES
+========================================== */
+
+/* =====================================
+   NEW ORDER HEADING
+===================================== */
+
+
+
+/* =====================================
+   GREEN ORDER ID BOX
+===================================== */
+
+
+
+/* =====================================
+   TOP RESTAURANT NAME
+===================================== */
+
+
+
+/* =====================================
+   ADDRESS / DISTANCE BLOCK
+===================================== */
+
+#fnMapBottomSheet .fn-map-sheet-content
+.fn-order-address-block {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+
+  width: 100% !important;
+  margin: 0 0 18px !important;
+  padding: 0 10px !important;
+
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+/* ADDRESS HEADINGS */
+
+#fnMapBottomSheet .fn-map-sheet-content
+.fn-order-address-label {
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+
+  font-family: "Poppins", sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+
+  color: #222222 !important;
+  text-align: left !important;
+}
+
+/* ADDRESS VALUES */
+
+#fnMapBottomSheet .fn-map-sheet-content
+p.fn-order-address-value {
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  font-family: "Poppins", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+
+  color: #555555 !important;
+  text-align: left !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* CONTENT SPACING */
+
+#fnMapBottomSheet .fn-map-sheet-content {
+  gap: 6px !important;
+}
+
+/* =====================================
+   DISTANCE LOCATION ICON
+===================================== */
+
+#fnMapBottomSheet .fn-order-address-value
+.fa-location-dot {
+  color: #20a653;
+  font-size: 19px;
+  margin-right: 9px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+
+/* =====================================
+   DASHED DIVIDER
+===================================== */
+
+#fnMapBottomSheet .fn-order-dashed-divider {
+  width: 100%;
+  height: 0;
+
+  margin: 0 0 18px;
+  padding: 0;
+
+  border: none;
+  border-top: 2px dashed #d1d5db;
+
+  box-sizing: border-box;
+}
+
+/* =====================================
+   ITEMS SECTION
+===================================== */
+
+#fnMapBottomSheet .fn-order-items-section {
+  width: 100%;
+  margin: 5px 0 18px;
+  padding: 0 10px;
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ITEMS HEADING OUTSIDE BOX */
+
+#fnMapBottomSheet .fn-order-items-heading {
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #222222;
+  text-align: left;
+}
+
+/* ITEMS LIGHT CREAM BACKGROUND */
+
+#fnMapBottomSheet .fn-order-items-box {
+  width: 100%;
+  padding: 18px 17px;
+
+  background: #fff9f1;
+  border: 1px solid #f2e8dc;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+/* ITEM ROW */
+
+#fnMapBottomSheet .fn-order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+#fnMapBottomSheet .fn-order-item-row:last-child {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   VEG / NON-VEG DOTS
+===================================== */
+
+#fnMapBottomSheet .fn-food-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+
+  box-sizing: border-box;
+}
+
+/* INNER ROUND DOT */
+
+#fnMapBottomSheet .fn-food-dot::after {
+  content: "";
+  display: block;
+
+  width: 10px;
+  height: 10px;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* VEG - GREEN */
+
+#fnMapBottomSheet .fn-food-dot-veg {
+  color: #159447;
+}
+
+/* NON-VEG - RED */
+
+#fnMapBottomSheet .fn-food-dot-nonveg {
+  color: #dc2626;
+}
+
+/* UNKNOWN FOOD TYPE */
+
+#fnMapBottomSheet .fn-food-dot-unknown {
+  color: #9ca3af;
+}
+
+/* =====================================
+   ITEM NAME
+===================================== */
+
+#fnMapBottomSheet .fn-order-item-name {
+  flex: 1;
+  min-width: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #333333;
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+/* ITEM QUANTITY */
+
+#fnMapBottomSheet .fn-order-item-quantity {
+  flex-shrink: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #555555;
+  white-space: nowrap;
+}
+
+/* ITEMS EMPTY MESSAGE */
+
+#fnMapBottomSheet .fn-map-sheet-content
+.fn-order-item-empty {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+
+  color: #888888;
+  text-align: left;
+}
+
+/* =====================================
+   YOUR EARNINGS SECTION
+===================================== */
+
+#fnMapBottomSheet .fn-order-earnings-section {
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0 10px;
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* EARNINGS HEADING */
+
+#fnMapBottomSheet .fn-order-earnings-heading {
+  width: 100%;
+  margin: 0 0 9px;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #222222;
+  text-align: left;
+}
+
+/* EARNINGS AMOUNT */
+
+#fnMapBottomSheet .fn-map-sheet-content
+.fn-order-earnings-value {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Fredoka", sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #20a653;
+  text-align: left;
+}
+
+/* =====================================
+   RESTAURANT DETAILS SECTION
+===================================== */
+
+#fnMapBottomSheet
+.fn-order-restaurant-details-section {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 0 10px;
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* RESTAURANT DETAILS HEADING */
+
+#fnMapBottomSheet
+.fn-order-restaurant-details-heading {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #222222;
+  text-align: left;
+}
+
+/* RESTAURANT NAME */
+
+#fnMapBottomSheet .fn-map-sheet-content
+p.fn-order-restaurant-detail-name {
+  display: block;
+  width: 100%;
+
+  margin: 0 0 9px;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #222222;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* RESTAURANT ADDRESS BELOW NAME */
+
+#fnMapBottomSheet .fn-map-sheet-content
+p.fn-order-restaurant-detail-address {
+  display: block;
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  color: #666666;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+  
+
+  
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-address-label {
+    font-size: 19px !important;
+  }
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  p.fn-order-address-value {
+    font-size: 17px !important;
+  }
+
+  #fnMapBottomSheet .fn-order-item-name {
+    font-size: 17px;
+  }
+
+  #fnMapBottomSheet .fn-order-item-quantity {
+    font-size: 16px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+
+  /* NEW ORDER */
+
+  
+
+  /* ORDER ID */
+
+  
+
+  /* TOP RESTAURANT NAME */
+
+  
+
+  /* ADDRESS BLOCK */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-address-block {
+    margin-bottom: 16px !important;
+    padding: 0 8px !important;
+  }
+
+  /* ADDRESS HEADING */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-address-label {
+    font-size: 18px !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* ADDRESS TEXT */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  p.fn-order-address-value {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* DISTANCE ICON */
+
+  #fnMapBottomSheet .fn-order-address-value
+  .fa-location-dot {
+    font-size: 18px;
+  }
+
+  /* DASHED LINE */
+
+  #fnMapBottomSheet .fn-order-dashed-divider {
+    margin-bottom: 15px;
+  }
+
+  /* ITEMS / EARNINGS / RESTAURANT SECTION */
+
+  #fnMapBottomSheet .fn-order-items-section,
+  #fnMapBottomSheet .fn-order-earnings-section,
+  #fnMapBottomSheet
+  .fn-order-restaurant-details-section {
+    padding: 0 8px;
+  }
+
+  /* SECTION HEADINGS */
+
+  #fnMapBottomSheet .fn-order-items-heading,
+  #fnMapBottomSheet .fn-order-earnings-heading,
+  #fnMapBottomSheet
+  .fn-order-restaurant-details-heading {
+    font-size: 18px;
+  }
+
+  /* ITEMS BOX */
+
+  #fnMapBottomSheet .fn-order-items-box {
+    padding: 16px 14px;
+    border-radius: 10px;
+  }
+
+  /* ITEM NAME */
+
+  #fnMapBottomSheet .fn-order-item-name {
+    font-size: 16px;
+  }
+
+  /* QUANTITY */
+
+  #fnMapBottomSheet .fn-order-item-quantity {
+    font-size: 15px;
+  }
+
+  /* EMPTY ITEMS */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-item-empty {
+    font-size: 15px;
+  }
+
+  /* VEG / NON-VEG DOTS */
+
+  #fnMapBottomSheet .fn-food-dot {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* EARNINGS AMOUNT */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-earnings-value {
+    font-size: 26px;
+  }
+
+  /* RESTAURANT DETAILS NAME */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  p.fn-order-restaurant-detail-name {
+    font-size: 18px;
+  }
+
+  /* RESTAURANT DETAILS ADDRESS */
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  p.fn-order-restaurant-detail-address {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+  
+
+  
+
+  
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  .fn-order-address-label {
+    font-size: 17px !important;
+  }
+
+  #fnMapBottomSheet .fn-map-sheet-content
+  p.fn-order-address-value {
+    font-size: 15px !important;
+  }
+
+  #fnMapBottomSheet .fn-order-item-name {
+    font-size: 15px;
+  }
+
+  #fnMapBottomSheet .fn-order-item-quantity {
+    font-size: 14px;
+  }
+}
+
+/* Add to the END of order.css. Slider is inside the sheet, NOT fixed to viewport. */
+#fnMapBottomSheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#fnMapSheetHandle { flex-shrink: 0 !important; }
+#fnMapBottomSheet .fn-map-sheet-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#fnSlideBottomLayer {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  background: #fff;
+  padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -5px 22px rgba(0,0,0,.07);
+  z-index: 20;
+}
+#fnSlideBottomLayer .fn-slide-track {
+  position: relative; width: 100%; height: 62px;
+  background: #ffe5ef; border-radius: 16px; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+#fnSlideBottomLayer .fn-slide-fill {
+  position: absolute; top: 0; left: 0; width: 0; height: 100%;
+  background: #ff4f8b; pointer-events: none;
+}
+#fnSlideBottomLayer .fn-slide-text {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; padding: 0; text-align: center;
+  font: 700 16px Arial,sans-serif; color: #b82c5b;
+  pointer-events: none; z-index: 1;
+}
+#fnSlideBottomLayer .fn-slide-thumb {
+  position: absolute; top: 5px; left: 5px; width: 62px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: #ff4f8b; color: #fff; border-radius: 12px;
+  font-size: 23px; cursor: grab; touch-action: none !important; z-index: 2;
+}
+#fnSlideBottomLayer .fn-slide-thumb:active { cursor: grabbing; }
+#fnSlideBottomLayer .fn-slide-track.accepted { background: #e3f8eb; }
+#fnSlideBottomLayer .fn-slide-track.accepted .fn-slide-fill,
+#fnSlideBottomLayer .fn-slide-track.accepted .fn-slide-thumb { background: #20aa61; }
+#fnSlideBottomLayer .fn-slide-track.accepted .fn-slide-text { color: #fff; }
+@media(max-width:380px) {
+  #fnSlideBottomLayer .fn-slide-track { height: 58px; }
+  #fnSlideBottomLayer .fn-slide-thumb { width: 58px; height: 48px; }
+  #fnSlideBottomLayer .fn-slide-text { font-size: 14px; }
+}
+#fnMapBottomSheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#fnMapBottomSheet .fn-map-sheet-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#fnMapBottomSheet .fn-slide-bottom-layer {
+  position: relative !important;
+  flex-shrink: 0 !important;
+  bottom: auto !important;
+}
+
+#fnMapSheetHandle {
+  touch-action: none;
+}/* Additional Foodnati accepted-order styling */
+.fn-assigned-order-details{width:100%;box-sizing:border-box}
+.fn-order-call-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fn-order-call-row .fn-order-address-label{margin:0}
+.fn-order-call-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#e93378;text-decoration:none;font-weight:600;font-family:Poppins,Arial,sans-serif;font-size:14px;padding:9px 12px;background:#fff1f6;border-radius:10px;min-height:40px}
+.fn-order-call-link:active{background:#ffe0ec}
+@media(max-width:360px){.fn-order-call-row{align-items:flex-start;flex-direction:column}.fn-order-call-link{width:100%;box-sizing:border-box}}
+/* ORDER SHEET */
+#fnMapBottomSheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* ORDER DETAILS SCROLL */
+#fnMapBottomSheet .fn-map-sheet-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+}
+
+/* SLIDER AT BOTTOM */
+#fnMapBottomSheet .fn-slide-bottom-layer {
+  position: relative !important;
+  flex-shrink: 0 !important;
+  bottom: auto !important;
+}
+/* Foodnati - plain customer details, no pink phone box */
+.fn-assigned-order-details{width:100%;box-sizing:border-box;margin:12px 0 8px;font-family:Poppins,Arial,sans-serif;text-align:left}
+.fn-customer-details-heading{font-size:15px;font-weight:600;color:#202020;margin:0 0 14px;text-align:left}
+.fn-assigned-order-details>.fn-order-address-block{display:block;width:100%;margin:0 0 13px;text-align:left}
+.fn-assigned-order-details .fn-order-address-label{display:block;margin:0 0 5px;font-size:13px;font-weight:600;color:#222;text-align:left}
+.fn-assigned-order-details .fn-order-address-value{display:block;margin:0;font-size:13px;line-height:1.6;color:#555;overflow-wrap:anywhere;text-align:left}
+.fn-customer-simple-row{display:block;width:100%;margin:9px 0;font-size:13px;line-height:1.65;text-align:left;color:#333;overflow-wrap:anywhere}
+.fn-customer-simple-label{font-weight:600;color:#202020}
+.fn-customer-simple-value{font-weight:400;color:#444}
+.fn-customer-simple-phone{color:#444;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;text-decoration:none;font-weight:400;display:inline;min-height:0!important}
+.fn-customer-simple-phone:active{text-decoration:underline}
+@media(max-width:360px){.fn-customer-simple-row{font-size:12px}}
+
+/* FOODNATI - REDUCE SPACE BELOW SLIDER */
+
+#fnMapBottomSheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#fnMapBottomSheet .fn-map-sheet-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+/* Keep slider inside bottom sheet */
+#fnMapBottomSheet #fnSlideBottomLayer,
+#fnMapBottomSheet .fn-slide-bottom-layer {
+  position: relative !important;
+  bottom: auto !important;
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 6px 12px
+    calc(6px + env(safe-area-inset-bottom, 0px))
+    !important;
+
+  box-sizing: border-box !important;
+  background: #fff !important;
+}
+
+/* Remove unnecessary space */
+#fnSlideBottomLayer::after {
+  display: none !important;
+}
+
+#fnSlideBottomLayer .fn-slide-track {
+  margin: 0 !important;
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  #fnMapBottomSheet #fnSlideBottomLayer {
+    padding: 5px 10px
+      calc(5px + env(safe-area-inset-bottom, 0px))
+      !important;
+  }
+}
+
+/* =========================================
+   FOODNATI - COMPACT ORDER ACTION BUTTONS
+   CALL | RESTAURANT | CUSTOMER
+   ========================================= */
+
+/* Bottom sheet */
+#fnMapBottomSheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Scrollable order details */
+#fnMapBottomSheet .fn-map-sheet-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fixed slider section */
+#fnMapBottomSheet #fnSlideBottomLayer {
+  position: relative !important;
+  bottom: auto !important;
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+
+  padding: 6px 10px
+    calc(6px + env(safe-area-inset-bottom, 0px))
+    !important;
+
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  z-index: 20;
+}
+
+/* =========================================
+   THREE SMALL ACTION BUTTONS
+   ========================================= */
+
+#fnSlideBottomLayer .fn-order-action-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+
+  width: 100%;
+  margin: 0 0 7px;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+/* Buttons */
+#fnSlideBottomLayer .fn-order-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 7px 4px;
+
+  background: #fff3f7;
+  border: 1px solid #f9d7e4;
+  border-radius: 10px;
+
+  color: #252525;
+
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+  box-sizing: border-box;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Font Awesome icons */
+#fnSlideBottomLayer .fn-order-action-btn i {
+  font-size: 17px;
+  color: #ed4380;
+  line-height: 1;
+}
+
+/* Labels */
+#fnSlideBottomLayer .fn-order-action-btn span {
+  display: block;
+  font-size: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+/* Press effect */
+#fnSlideBottomLayer .fn-order-action-btn:active {
+  background: #ffe3ed;
+  transform: scale(0.98);
+}
+
+/* Disabled buttons */
+#fnSlideBottomLayer .fn-order-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SLIDER - KEEP ORIGINAL SIZE
+   ========================================= */
+
+#fnSlideBottomLayer .fn-slide-track {
+  width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+#fnSlideBottomLayer::after {
+  display: none !important;
+}
+
+#fnSlideBottomLayer > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+
+  #fnSlideBottomLayer .fn-order-action-bar {
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  #fnSlideBottomLayer .fn-order-action-btn {
+    min-height: 50px;
+    padding: 6px 3px;
+    gap: 3px;
+    font-size: 10px;
+    border-radius: 9px;
+  }
+
+  #fnSlideBottomLayer .fn-order-action-btn i {
+    font-size: 16px;
+  }
+
+  #fnMapBottomSheet #fnSlideBottomLayer {
+    padding: 5px 8px
+      calc(5px + env(safe-area-inset-bottom, 0px))
+      !important;
+  }
+}
+
+/* =========================================
+   TABLET / LAPTOP
+   ========================================= */
+
+@media (min-width: 768px) {
+
+  #fnSlideBottomLayer .fn-order-action-bar {
+    gap: 10px;
+  }
+
+  #fnSlideBottomLayer .fn-order-action-btn {
+    min-height: 58px;
+    font-size: 12px;
+  }
+
+  #fnSlideBottomLayer .fn-order-action-btn i {
+    font-size: 18px;
+  }
+
+  #fnMapBottomSheet #fnSlideBottomLayer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+
+/* Foodnati pickup/accept spinner and final bill */
+#fnSlideBottomLayer.fn-slide-loading .fn-slide-thumb {
+  cursor: wait !important;
+  pointer-events: none !important;
+}
+#fnSlideBottomLayer .fn-slide-spinner {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255,255,255,.38);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: fnSlideSpin .7s linear infinite;
+}
+@keyframes fnSlideSpin { to { transform: rotate(360deg); } }
+#fnMapBottomSheet .fn-total-collect-amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 5px 8px 14px;
+  padding: 12px 13px;
+  border-radius: 11px;
+  background: #fff3f7;
+  border: 1px solid #f9d7e4;
+  box-sizing: border-box;
+  font-family: Poppins, Arial, sans-serif;
+}
+#fnMapBottomSheet .fn-total-collect-label { font-size: 13px; font-weight: 600; color: #252525; }
+#fnMapBottomSheet .fn-total-collect-value { font-size: 19px; font-weight: 700; color: #ed4380; }
+@media(max-width:380px) {
+  #fnMapBottomSheet .fn-total-collect-amount { margin-left: 5px; margin-right: 5px; padding: 10px; }
+  #fnMapBottomSheet .fn-total-collect-label { font-size: 12px; }
+  #fnMapBottomSheet .fn-total-collect-value { font-size: 17px; }
+}
+
+/* Foodnati money summary: white background, black labels, edge-aligned values */
+#fnMapBottomSheet .fn-total-collect-amount,
+#fnMapBottomSheet .fn-order-earnings-section.fn-order-money-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: calc(100% - 16px) !important;
+  margin: 0 8px !important;
+  padding: 15px 2px !important;
+  gap: 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  font-family: Poppins, Arial, sans-serif !important;
+}
+#fnMapBottomSheet .fn-total-collect-amount {
+  border-top: 2px dashed #333 !important;
+  border-bottom: 2px dashed #333 !important;
+  margin-bottom: 16px !important;
+}
+#fnMapBottomSheet .fn-order-earnings-section.fn-order-money-row {
+  border-top: 2px dashed #333 !important;
+  border-bottom: 2px dashed #333 !important;
+  margin-top: 12px !important;
+  margin-bottom: 14px !important;
+}
+#fnMapBottomSheet .fn-total-collect-label,
+#fnMapBottomSheet .fn-order-money-label {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  color: #191919 !important;
+  font-size: clamp(12px, 3.4vw, 16px) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+#fnMapBottomSheet .fn-total-collect-value,
+#fnMapBottomSheet .fn-order-money-value {
+  flex: 0 0 auto !important;
+  text-align: right !important;
+  color: #191919 !important;
+  font-size: clamp(15px, 4.2vw, 20px) !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Compact order UI */
+#fnMapBottomSheet.fn-compact-order-sheet:not(.fn-sheet-expanded){height:auto;max-height:85%;transform:none;}
+#fnMapBottomSheet.fn-compact-order-sheet .fn-map-sheet-content{padding:8px 16px 12px!important;min-height:0;overflow-y:auto!important;}
+#fnMapBottomSheet .fnCompactOrder{width:100%;font-family:'DM Sans',Arial,sans-serif;text-align:left;}
+#fnMapBottomSheet .fnAcceptedOrder{display:flex;align-items:center;gap:12px;width:100%;}
+#fnMapBottomSheet .fnAcceptedIcon{position:relative;isolation:isolate;display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#11884a;color:white;font-size:23px;}
+.fnAcceptedIcon:before,.fnAcceptedIcon:after{content:"";position:absolute;inset:0;border:2px solid #11884a;border-radius:50%;z-index:-1;animation:fnCompactWave 1.8s ease-out infinite;pointer-events:none;}
+.fnAcceptedIcon:after{animation-delay:.9s;}
+@keyframes fnCompactWave{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.42);opacity:0}}
+#fnMapBottomSheet .fnAcceptedInfo{flex:1;min-width:0;}
+#fnMapBottomSheet .fnAcceptedInfo h3{font:700 17px/1.4 'DM Sans',Arial,sans-serif!important;color:#202124;text-align:left;margin:0!important;}
+#fnMapBottomSheet .fnAcceptedInfo p{font:400 12px/1.4 'DM Sans',Arial,sans-serif!important;color:#808080;text-align:left;margin:4px 0 0!important;}
+.fnAcceptedNumber{min-width:66px;flex-shrink:0;background:#11884a;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;color:white;}
+.fnAcceptedNumber span{font-size:9px;font-weight:500;letter-spacing:1px;}.fnAcceptedNumber strong{font-size:18px;font-weight:600;line-height:1.1;margin-top:3px;}
+.fnOrderLocations{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:18px;padding-top:16px;border-top:1px solid #eee;}
+.fnRestaurantDetails{min-width:0;padding-right:14px;border-right:1px solid #e8e8e8;}.fnCustomerDetails{min-width:0;padding-left:14px;}
+.fnLocationLabel{display:flex;align-items:center;gap:6px;color:#11884a;font-size:10px;font-weight:700;letter-spacing:.8px;margin-bottom:9px;}.fnLocationLabel i{font-size:13px;}
+#fnMapBottomSheet .fnLocationName{margin:0 0 5px;font-size:14px;font-weight:700;color:#202124;overflow-wrap:anywhere;}
+#fnMapBottomSheet .fnLocationAddress{font:400 12px/1.6 'DM Sans',Arial,sans-serif!important;color:#777;text-align:left;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;overflow:visible;max-height:none;-webkit-line-clamp:unset;}
+.fnOrderSummary{margin-top:16px;padding-top:14px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:12px;}.fnOrderSummaryRow{display:flex;justify-content:space-between;align-items:center;gap:12px;}.fnOrderSummaryLabel{font-size:14px;font-weight:400;color:#555;}.fnOrderSummaryValue{font-size:14px;font-weight:500;color:#202124;white-space:nowrap;}.fnOrderEarningsValue{font:500 15px Arial,sans-serif;color:#11884a;}
+#fnSlideBottomLayer[data-stage="accept"]{padding:8px 16px 16px!important;box-shadow:none!important;border:0!important;}
+#fnSlideBottomLayer .fn-slide-track{height:56px!important;background:#e4f4e9!important;border-radius:50px!important;}
+#fnSlideBottomLayer .fn-slide-fill{background:#11884a!important;border-radius:50px;}
+#fnSlideBottomLayer .fn-slide-text{color:#11884a;font:600 15px 'DM Sans',Arial,sans-serif!important;}
+#fnSlideBottomLayer .fn-slide-thumb{width:46px!important;height:46px!important;top:5px!important;border-radius:50%!important;background:#11884a!important;color:white!important;}
+#fnSlideBottomLayer .fn-slide-spinner{border-color:#cce8d6;border-top-color:#11884a;}
+#fnSlideBottomLayer .fn-slide-track[hidden]{display:none!important;}
+.fnCompactAction{width:100%;height:52px;border:0;border-radius:50px;background:#11884a;color:white;font:600 15px 'DM Sans',Arial,sans-serif;}.fnCompactAction:disabled{opacity:.65;}
+@media(prefers-reduced-motion:reduce){.fnAcceptedIcon:before,.fnAcceptedIcon:after{animation:none;opacity:0;}}
+
+/* Keep the new order slider comfortably above the navigation. */
+#acceptedScreen #fnMapBottomSheet #fnSlideBottomLayer[data-stage="accept"] {
+  padding: 8px 16px 12px !important;
+  flex: 0 0 auto !important;
+  position: relative !important;
+  bottom: auto !important;
+  z-index: 30;
+}
+
+/* New order: main sheet footer stays outside the scrolling details. */
+#fnMapBottomSheet.fn-compact-order-sheet:has(> #fnSlideBottomLayer[data-stage="accept"]) {
+  transform: none !important;
+}
+#fnMapBottomSheet > #fnSlideBottomLayer[data-stage="accept"] {
+  touch-action: pan-y;
+}
+
+/* Main order sheet: keep header and addresses together; fixed action footer. */
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet.fn-sheet-expanded {
+ height:100% !important; max-height:100% !important; transform:none !important;
+}
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet .fn-map-sheet-content {
+ flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important;
+}
+#fnMapBottomSheet .fnOrderLocations {flex-shrink:0;}
+#acceptedScreen #fnMapBottomSheet #fnSlideBottomLayer:not([data-stage="accept"]) {
+ padding:8px 16px 12px !important;
+ flex:0 0 auto !important;
+}
+#fnSlideBottomLayer .fn-slide-fill {transition:none;}
+#fnSlideBottomLayer .fn-slide-thumb {box-shadow:0 2px 5px #0002;}
+#fnSlideBottomLayer .fn-slide-spinner {border-color:#ffffff55;border-top-color:#fff;}
+
+/* All stages use the same green filling slider. Map already excludes bottom navigation. */
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet #fnSlideBottomLayer {padding:8px 16px 12px!important;flex:0 0 auto!important;}
+#fnMapBottomSheet.fn-compact-order-sheet:not(.fn-sheet-expanded){transform:none!important;}
+
+/* Assigned orders only: compact summary, manually expanded details. */
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]) { touch-action: pan-y; }
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]):not(.fn-sheet-expanded) .fnExpandedOrderDetails { display:none !important; }
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]):not(.fn-sheet-expanded) { height:auto !important; max-height:85% !important; }
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]) .fnExpandedOrderDetails { width:100%; padding-top:16px; }
+#acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]) #fnSlideBottomLayer { flex-shrink:0 !important; }

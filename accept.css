@@ -1,0 +1,1746 @@
+
+/* ======================================
+   FOODNATI DELIVERY PARTNER
+   ACCEPTED DASHBOARD
+====================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* MAIN SCREEN */
+
+#acceptedScreen[hidden] {
+  display: none !important;
+}
+
+#acceptedScreen:not([hidden]) {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99990 !important;
+
+  width: 100%;
+  height: 100dvh;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #ffffff !important;
+  color: #20212a;
+
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left !important;
+}
+
+/* ======================================
+   TOP FIXED NAVBAR
+====================================== */
+
+#acceptedScreen .accepted-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 99991;
+
+  width: 100%;
+  height: calc(64px + env(safe-area-inset-top));
+
+  padding:
+    env(safe-area-inset-top)
+    16px
+    0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* ======================================
+   ONLINE / OFFLINE
+====================================== */
+
+#acceptedScreen .accepted-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+#acceptedScreen .accepted-toggle {
+  position: relative;
+
+  width: 50px;
+  height: 28px;
+
+  flex-shrink: 0;
+  padding: 3px;
+
+  background: #e5e7eb;
+  border: none;
+  border-radius: 30px;
+
+  cursor: pointer;
+
+  transition: background 0.25s ease;
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#acceptedScreen .accepted-toggle-knob {
+  position: absolute;
+
+  top: 3px;
+  left: 3px;
+
+  width: 22px;
+  height: 22px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+
+  transition: transform 0.25s ease;
+}
+
+#acceptedScreen .accepted-toggle.active {
+  background: #22b573;
+}
+
+#acceptedScreen .accepted-toggle.active
+.accepted-toggle-knob {
+  transform: translateX(22px);
+}
+
+#acceptedScreen #acceptedStatusText {
+  font-size: 13px;
+  font-weight: 600;
+  color: #777777;
+}
+
+#acceptedScreen .accepted-status.is-online
+#acceptedStatusText {
+  color: #15945a;
+}
+
+#acceptedScreen .accepted-toggle:focus {
+  outline: none;
+}
+
+#acceptedScreen .accepted-toggle:focus-visible {
+  outline: 2px solid #22b573;
+  outline-offset: 3px;
+}
+
+/* ======================================
+   SOS BUTTON
+====================================== */
+
+#acceptedScreen .accepted-sos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 30px;
+
+  padding: 0;
+
+  background: #fff1f1;
+
+  border: 1px solid #ef4444;
+  border-radius: 7px;
+
+  color: #dc2626;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+#acceptedScreen .accepted-sos:active {
+  background: #fee2e2;
+}
+
+/* ======================================
+   MAIN DASHBOARD BODY
+====================================== */
+
+#acceptedScreen .accepted-body {
+  position: relative;
+
+  width: 100%;
+  min-height: 100dvh;
+
+  padding-top: calc(64px + env(safe-area-inset-top));
+  padding-bottom: calc(65px + env(safe-area-inset-bottom));
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+/* ======================================
+   HOME / EARNINGS / PROFILE
+====================================== */
+
+#acceptedScreen .accepted-page {
+  display: none !important;
+
+  width: 100%;
+
+  min-height: calc(
+    100dvh -
+    129px -
+    env(safe-area-inset-top) -
+    env(safe-area-inset-bottom)
+  );
+
+  padding: 20px;
+
+  text-align: center;
+}
+
+#acceptedScreen .accepted-page.active {
+  display: flex !important;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CENTER HEADING */
+
+#acceptedScreen .accepted-page h2 {
+  margin: 0 !important;
+  padding: 0;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+
+  font-size: 24px !important;
+  font-weight: 600 !important;
+
+  line-height: 1.4;
+
+  color: #20212a;
+
+  text-align: center !important;
+}
+
+/* ======================================
+   BOTTOM FIXED NAVIGATION
+====================================== */
+
+#acceptedScreen .accepted-bottom-nav {
+  position: fixed;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 99992;
+
+  width: 100%;
+
+  height: calc(65px + env(safe-area-inset-bottom));
+
+  padding-bottom: env(safe-area-inset-bottom);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  background: #ffffff;
+
+  border-top: 1px solid #eeeeee;
+
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* NAVIGATION ITEMS */
+
+#acceptedScreen .bottom-nav-item {
+  flex: 1;
+
+  height: 100%;
+
+  padding: 7px 0;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #929292;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-appearance: none;
+  appearance: none;
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* NAV ICONS */
+
+#acceptedScreen .bottom-nav-item img {
+  display: block;
+
+  width: 23px;
+  height: 23px;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  -webkit-user-drag: none;
+}
+
+/* NAV LABELS */
+
+#acceptedScreen .bottom-nav-item span {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ACTIVE NAV */
+
+#acceptedScreen .bottom-nav-item.active {
+  color: #e82b65;
+}
+
+#acceptedScreen .bottom-nav-item.active span {
+  font-weight: 700;
+}
+
+/* REMOVE BLACK TAP BOX */
+
+#acceptedScreen .bottom-nav-item:active,
+#acceptedScreen .bottom-nav-item:focus {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+#acceptedScreen .bottom-nav-item:focus-visible {
+  outline: 2px solid #e82b65;
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 480px) {
+
+  #acceptedScreen .accepted-navbar {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  #acceptedScreen .accepted-sos {
+    width: 48px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  #acceptedScreen .accepted-page h2 {
+    font-size: 22px !important;
+  }
+
+  #acceptedScreen .bottom-nav-item img {
+    width: 23px;
+    height: 23px;
+  }
+
+  #acceptedScreen .bottom-nav-item span {
+    font-size: 11px;
+  }
+
+}
+
+/* ======================================
+   SMALL MOBILE
+====================================== */
+
+@media (max-width: 360px) {
+
+  #acceptedScreen .accepted-page h2 {
+    font-size: 20px !important;
+  }
+
+  #acceptedScreen .accepted-navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+}
+
+/* ======================================
+   PREVENT UNWANTED TAP FLASH
+====================================== */
+
+#acceptedScreen button,
+#acceptedScreen img,
+#acceptedScreen span {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#acceptedScreen button {
+  touch-action: manipulation;
+}
+
+/* ==========================================
+   FOODNATI PROFILE - TOP BELOW NAVBAR
+   ========================================== */
+
+/* PROFILE PAGE CONTAINER */
+#acceptedScreen .accepted-body {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* PROFILE PAGE */
+#acceptedProfilePage {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #ffffff;
+
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+
+  align-self: stretch !important;
+
+  box-sizing: border-box;
+}
+
+/* ALL PROFILE ELEMENTS */
+#acceptedProfilePage *,
+#acceptedProfilePage *::before,
+#acceptedProfilePage *::after {
+  box-sizing: border-box;
+}
+
+/* PROFILE MAIN */
+#acceptedProfilePage .fn-profile {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: block;
+
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ==========================================
+   GREEN HEADER - FULL WIDTH AT TOP
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-header {
+  position: relative;
+
+  width: 100%;
+  min-height: 170px;
+
+  margin: 0 !important;
+  padding: 24px 16px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #11884a;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none;
+
+  top: 0;
+  left: 0;
+}
+
+/* ==========================================
+   LEFT SIDE PARTNER DETAILS
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  text-align: left;
+}
+
+#acceptedProfilePage .fn-profile-info h2 {
+  margin: 0 0 12px;
+  padding: 0;
+
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+#acceptedProfilePage .fn-profile-info p {
+  margin: 4px 0;
+  padding: 0;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ==========================================
+   RIGHT SIDE CIRCULAR PHOTO
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-avatar {
+  position: relative;
+
+  width: 95px;
+  height: 95px;
+  flex: 0 0 95px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255,255,255,0.15);
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  overflow: hidden;
+}
+
+/* ACTUAL PARTNER PHOTO */
+#acceptedProfilePage #acceptedProfilePhoto {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+}
+
+/* PHOTO LOADER */
+#acceptedProfilePage .fn-avatar-loader {
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  border: 3px solid rgba(255,255,255,0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: fnAvatarSpin 0.7s linear infinite;
+}
+
+@keyframes fnAvatarSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   IMPORTANT: REMOVE VERTICAL CENTERING
+   ========================================== */
+
+#acceptedScreen .accepted-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  min-height: 0;
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+   ========================================== */
+
+@media (max-width: 375px) {
+
+  #acceptedProfilePage .fn-profile-header {
+    min-height: 155px;
+    padding: 20px 12px;
+    gap: 10px;
+  }
+
+  #acceptedProfilePage .fn-profile-info h2 {
+    font-size: 20px;
+  }
+
+  #acceptedProfilePage .fn-profile-info p {
+    font-size: 12px;
+  }
+
+  #acceptedProfilePage .fn-profile-avatar {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
+  }
+}
+#acceptedProfilePage .fn-profile-store {
+  margin: 8px 0 0;
+  padding: 0;
+  color: #ffffff;
+  font-size: clamp(10px, 3vw, 12px);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#acceptedProfilePage .fn-profile-store span {
+  display: block;
+}
+
+/* ==========================================
+   FOODNATI - MY ATTENDANCE
+   ========================================== */
+
+/* MAIN MENU CONTAINER */
+#acceptedProfilePage .fn-profile-menu {
+  width: 100%;
+  margin: 0;
+  padding: 10px 6px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ATTENDANCE BUTTON */
+#acceptedProfilePage .fn-profile-menu-item {
+  width: 100%;
+  min-height: 58px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+
+  box-shadow: none;
+  outline: none;
+
+  cursor: pointer;
+  text-align: left;
+
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+
+  transition: background 0.2s ease;
+}
+
+/* ==========================================
+   FONT AWESOME ATTENDANCE ICON
+   NO BACKGROUND BOX
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-menu-icon {
+  width: 24px;
+  height: auto;
+
+  flex: 0 0 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  font-size: 21px;
+  color: #11884a;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   MY ATTENDANCE TEXT
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-menu-title {
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #222222;
+  text-align: left;
+}
+
+/* ==========================================
+   RIGHT SIDE ARROW
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-arrow {
+  flex-shrink: 0;
+
+  margin-left: auto;
+  padding: 0;
+
+  font-size: 13px;
+  color: #999999;
+
+  background: transparent;
+}
+
+/* ==========================================
+   TOUCH / CLICK EFFECT
+   ========================================== */
+
+#acceptedProfilePage .fn-profile-menu-item:active {
+  background: #f7f7f7;
+}
+
+#acceptedProfilePage .fn-profile-menu-item:focus-visible {
+  outline: 2px solid #11884a;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+   ========================================== */
+
+@media (max-width: 375px) {
+
+  #acceptedProfilePage .fn-profile-menu {
+    padding: 8px 5px;
+  }
+
+  #acceptedProfilePage .fn-profile-menu-item {
+    min-height: 54px;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  #acceptedProfilePage .fn-profile-menu-icon {
+    font-size: 19px;
+    flex-basis: 22px;
+    width: 22px;
+  }
+
+  #acceptedProfilePage .fn-profile-menu-title {
+    font-size: 13px;
+  }
+
+  #acceptedProfilePage .fn-profile-arrow {
+    font-size: 12px;
+  }
+}
+
+/* SETTINGS HEADING */
+#acceptedProfilePage .fn-settings-heading {
+  margin: 0 0 12px;
+  padding: 0 8px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #222222;
+  text-align: left;
+}
+
+/* SETTINGS SECTION SPACING */
+#acceptedProfilePage .fn-profile-menu {
+  padding-top: 18px;
+}
+/* APP SETTINGS HEADING SPACING */
+#acceptedProfilePage .fn-app-settings-heading {
+  margin: 18px 0 2px;
+  padding: 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+}
+/* SETTINGS BUTTONS SPACING */
+#acceptedProfilePage .fn-profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px !important;
+}
+
+/* EACH BUTTON */
+#acceptedProfilePage .fn-profile-menu-item {
+  margin: 0 !important;
+}
+
+/* SETTINGS HEADINGS */
+#acceptedProfilePage .fn-settings-heading {
+  margin: 0 0 2px !important;
+}
+
+/* APP SETTINGS SECTION GAP */
+#acceptedProfilePage .fn-app-settings-heading {
+  margin-top: 20px !important;
+}
+
+/* =====================================
+   FOODNATI - RATE APP FEEDBACK CARD
+   ===================================== */
+
+#acceptedProfilePage .fn-rate-card {
+  width: 100%;
+  min-height: 115px;
+
+  margin: 8px 0 0;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #f0f8f2;
+  border: 1px solid #dceee1;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* LEFT TEXT */
+#acceptedProfilePage .fn-rate-content {
+  flex: 1;
+  min-width: 0;
+}
+
+#acceptedProfilePage .fn-rate-content h3 {
+  margin: 0 0 8px;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #222222;
+}
+
+#acceptedProfilePage .fn-rate-content p {
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #666666;
+}
+
+/* RIGHT IMAGE */
+#acceptedProfilePage .fn-rate-image {
+  width: 100px;
+  height: 90px;
+  flex: 0 0 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#acceptedProfilePage .fn-rate-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* SMALL MOBILE */
+@media (max-width: 375px) {
+
+  #acceptedProfilePage .fn-rate-card {
+    min-height: 100px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  #acceptedProfilePage .fn-rate-image {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+  }
+
+  #acceptedProfilePage .fn-rate-content h3 {
+    font-size: 13px;
+  }
+
+  #acceptedProfilePage .fn-rate-content p {
+    font-size: 11px;
+  }
+}
+
+/* FEEDBACK BOX */
+#acceptedProfilePage .fn-profile-menu-item.fn-feedback-item {
+  width: 100%;
+  min-height: 85px;
+  margin: 0 !important;
+  padding: 10px 14px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  box-shadow: none;
+  box-sizing: border-box;
+
+  cursor: pointer;
+  text-align: left;
+}
+
+/* LEFT SIDE */
+#acceptedProfilePage .fn-feedback-text {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* TITLE */
+#acceptedProfilePage .fn-feedback-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #222222;
+}
+
+/* SUBTITLE */
+#acceptedProfilePage .fn-feedback-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #777777;
+}
+
+/* RIGHT IMAGE */
+#acceptedProfilePage .fn-feedback-image {
+  width: 75px;
+  height: 65px;
+  flex: 0 0 75px;
+
+  display: block;
+  object-fit: contain;
+  background: transparent;
+}
+
+/* CLICK EFFECT */
+#acceptedProfilePage .fn-feedback-item:active {
+  background: #f7f7f7;
+}
+
+/* SMALL MOBILE */
+@media (max-width: 375px) {
+  #acceptedProfilePage .fn-profile-menu-item.fn-feedback-item {
+    min-height: 78px;
+    padding: 10px 12px;
+  }
+
+  #acceptedProfilePage .fn-feedback-title {
+    font-size: 13px;
+  }
+
+  #acceptedProfilePage .fn-feedback-subtitle {
+    font-size: 11px;
+  }
+
+  #acceptedProfilePage .fn-feedback-image {
+    width: 65px;
+    height: 60px;
+    flex-basis: 65px;
+  }
+}
+
+/* LOGOUT - CENTER RED TEXT ONLY */
+#acceptedProfilePage .fn-profile-logout {
+  display: block;
+  width: 100%;
+
+  margin: 20px 0 15px;
+  padding: 12px 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #e53935;
+  text-align: center;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#acceptedProfilePage .fn-profile-logout:active {
+  opacity: 0.7;
+}
+
+/* TOP NAV PROFILE CIRCLE */
+.fn-nav-profile {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #e5e5e5;
+  border-radius: 50%;
+  background: #f5f5f5;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fn-nav-profile img {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.fn-nav-profile i {
+  font-size: 19px;
+  color: #777;
+}
+
+/* SOS + PROFILE PHOTO - NO GAP */
+#acceptedScreen .accepted-navbar {
+  gap: 0 !important;
+}
+
+#acceptedScreen .accepted-sos {
+  margin-right: 0 !important;
+  flex-shrink: 0;
+}
+
+#acceptedScreen .fn-nav-profile {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  margin: 0 !important;
+  padding: 0;
+
+  border: 2px solid #e5e5e5;
+  border-radius: 50%;
+  background: #f5f5f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#acceptedScreen .fn-nav-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* =====================================
+   FIX SOS + PROFILE SIDE BY SIDE
+   ===================================== */
+
+/* MAIN NAVBAR */
+#acceptedScreen .accepted-navbar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+/* SOS + PROFILE CONTAINER */
+#acceptedScreen .fn-nav-right {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+
+  gap: 0 !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+/* SOS BUTTON */
+#acceptedScreen .fn-nav-right .accepted-sos {
+  width: 48px;
+  height: 28px;
+  flex: 0 0 48px;
+
+  margin: 0 !important;
+}
+
+/* PARTNER PROFILE CIRCLE */
+#acceptedScreen .fn-nav-right .fn-nav-profile {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* PROFILE IMAGE */
+#acceptedScreen .fn-nav-right .fn-nav-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* SOS AND PROFILE SMALL GAP */
+#acceptedScreen .fn-nav-right {
+  gap: 8px !important;
+}
+.fn-location-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.fn-location-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* HOME PAGE */
+#acceptedHomePage {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  overflow-y: auto;
+}
+
+/* SINGLE BANNER */
+#fnHomeBanner {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+/* FULL IMAGE */
+#fnHomeBanner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* BREAKING NEWS MOVING LINE */
+#fnBreakingNews {
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #fff5f8;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* SLOW MOVING TEXT */
+#fnBreakingNews .fn-breaking-text {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: max-content;
+  padding-left: 100%;
+  color: #222;
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  animation: fnBreakingScroll 30s linear infinite;
+}
+
+/* RIGHT TO LEFT */
+@keyframes fnBreakingScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* OFFLINE SECTION */
+#fnHomeOffline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+
+  padding: 35px 20px 30px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* CENTER IMAGE */
+#fnHomeOffline .fn-offline-image {
+  display: block;
+  width: 210px;
+  max-width: 75%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 16px;
+}
+
+/* TITLE */
+#fnHomeOffline .fn-offline-title {
+  font-family: Poppins, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 8px;
+}
+
+/* DESCRIPTION */
+#fnHomeOffline .fn-offline-description {
+  font-family: Poppins, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #777777;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #fnHomeOffline {
+    padding-top: 28px;
+  }
+
+  #fnHomeOffline .fn-offline-image {
+    width: 190px;
+  }
+
+  #fnHomeOffline .fn-offline-title {
+    font-size: 18px;
+  }
+
+  #fnHomeOffline .fn-offline-description {
+    font-size: 12px;
+  }
+}
+
+#fnHomeOfflineContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#fnHomeOfflineContent.fn-hidden {
+  display: none !important;
+}
+
+
+/* ONLINE MAP SECTION */
+#fnOnlineMapSection {
+  display: none;
+  width: 100%;
+  height: 500px;
+  margin: 0;
+  padding: 0;
+  background: #f2f2f2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* MAP */
+#fnDeliveryLiveMap {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+/* ONLINE - SHOW MAP */
+#fnOnlineMapSection.fn-map-visible {
+  display: block !important;
+}
+
+/* HIDE LEAFLET ZOOM BUTTONS */
+#fnOnlineMapSection .leaflet-control-zoom {
+  display: none !important;
+}
+
+/* HIDE LEAFLET ATTRIBUTION */
+#fnOnlineMapSection .leaflet-control-attribution {
+  display: none !important;
+}
+
+/* HIDE LEAFLET CONTROL CONTAINER */
+#fnOnlineMapSection .leaflet-control-container {
+  display: none !important;
+}
+
+/* OFFLINE CONTENT HIDE */
+#fnHomeOfflineContent.fn-hidden {
+  display: none !important;
+}
+
+/* MOBILE SCREEN */
+@media (max-width: 600px) {
+  #fnOnlineMapSection {
+    height: 500px;
+  }
+}
+
+/* ==========================================
+   FOODNATI ONLINE MAP
+========================================== */
+
+#fnOnlineMapSection {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 125px);
+  min-height: 350px;
+  margin: 0;
+  padding: 0;
+  background: #f2f2f2;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#fnOnlineMapSection.fn-map-visible {
+  display: block !important;
+}
+
+#fnDeliveryLiveMap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   BOTTOM SHEET
+========================================== */
+
+#fnMapBottomSheet {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 500;
+
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  /* 160px visible when collapsed */
+  transform: translateY(calc(100% - 160px));
+  transition: transform 0.3s ease;
+
+  overscroll-behavior: contain;
+}
+
+/* EXPANDED */
+#fnMapBottomSheet.fn-sheet-expanded {
+  transform: translateY(0);
+  border-radius: 0;
+}
+
+/* ==========================================
+   ARROW HANDLE
+========================================== */
+
+#fnMapSheetHandle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+  border: none;
+  outline: none;
+
+  color: #222222;
+  cursor: grab;
+
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#fnMapSheetHandle:active {
+  cursor: grabbing;
+}
+
+/* ARROW ICON */
+#fnMapSheetArrow {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+#fnMapBottomSheet.fn-sheet-expanded #fnMapSheetArrow {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   WAITING FOR ORDERS TEXT
+========================================== */
+
+.fn-map-sheet-content {
+  width: 100%;
+  padding: 8px 18px 24px;
+  margin: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  text-align: center;
+  font-family: Poppins, Arial, sans-serif;
+}
+
+.fn-map-sheet-content h3 {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #171717;
+  opacity: 1;
+  visibility: visible;
+}
+
+.fn-map-sheet-content p {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #666666;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================
+   STOP PARENT PAGE SCROLL WHILE ONLINE
+========================================== */
+
+#acceptedHomePage:has(#fnOnlineMapSection.fn-map-visible) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+#acceptedHomePage:has(#fnOnlineMapSection.fn-map-visible)
+#fnOnlineMapSection {
+  touch-action: pan-x pan-y;
+}
+
+/* Prevent sheet gesture from scrolling page */
+#fnMapBottomSheet,
+#fnMapSheetHandle {
+  overscroll-behavior: none;
+}
+
+/* ==========================================
+   OFFLINE CONTENT
+========================================== */
+
+#fnHomeOfflineContent.fn-hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  #fnOnlineMapSection {
+    height: calc(100dvh - 125px);
+    min-height: 350px;
+  }
+
+  #fnMapBottomSheet {
+    transform: translateY(calc(100% - 160px));
+  }
+
+  .fn-map-sheet-content h3 {
+    font-size: 16px;
+  }
+
+  .fn-map-sheet-content p {
+    font-size: 12px;
+  }
+}
+#fnMapBottomSheet {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#fnMapSheetHandle {
+  touch-action: none;
+}
+
+.fn-map-sheet-content {
+  touch-action: none;
+}
+/* FOODNATI WAITING FOR ORDERS LOADER */
+
+.fn-map-sheet-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 16px 24px;
+  text-align: center;
+}
+
+.fn-waiting-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  margin: 0;
+}
+
+.fn-waiting-dots span {
+  width: 15px;
+  height: 15px;
+  background: #ff2f83;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+
+  animation: fnDotJump 1.1s ease-in-out infinite;
+}
+
+/* FIRST DOT */
+.fn-waiting-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+/* SECOND DOT */
+.fn-waiting-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+/* THIRD DOT */
+.fn-waiting-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fnDotJump {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-13px);
+  }
+}
+
+.fn-map-sheet-content h3 {
+  margin: 0;
+  color: #171717;
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+
+
+/* NEW ORDER HEADING */
+
+
+
+/* GREEN SCALLOPED ORDER ID BOX */
+
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+  
+
+  
+}
+/* NEW ORDER HEADING */
+
+
+
+/* SMALL HEIGHT GREEN ORDER BOX */
+
+
+
+/* REDUCE GAP */
+
+#fnMapBottomSheet .fn-map-sheet-content {
+  gap: 3px !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  
+}
+
+
+
+#acceptedScreen #fnMapBottomSheet.fn-sheet-expanded {
+  bottom: 0 !important;
+}
+/* Hide bottom navigation when sheet expands */
+
+/* Keep map and order sheet above the fixed bottom navigation. */
+#acceptedScreen #fnOnlineMapSection {
+  height: calc(100dvh - 129px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  min-height: 0 !important;
+}
+
+/* Keep navigation visible in both sheet positions. */
+#acceptedScreen .accepted-bottom-nav { display:flex !important; }
