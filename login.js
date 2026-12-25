@@ -73,6 +73,9 @@
       return 'OTP expired. Please request a new OTP.';
     }
 
+    if (/failed to fetch|load failed|networkerror/i.test(String(err?.message || ''))) {
+      return 'Connection unavailable. Please try again.';
+    }
     return err?.message || 'OTP service error. Please retry.';
   }
 
@@ -104,17 +107,29 @@
           );
         }
 
-        const r = await fetch(CONFIG_URL, {
-          cache: 'no-store'
-        });
-
-        if (!r.ok) {
-          throw new Error(
-            'Firebase config unavailable (' + r.status + ').'
-          );
+        // Wake Render and retry until a valid configuration is available.
+        let cfg;
+        while (true) {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 45000);
+          try {
+            const r = await fetch(CONFIG_URL, {
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            if (!r.ok) throw new Error('Render HTTP ' + r.status);
+            cfg = await r.json();
+            if (!cfg?.apiKey || !cfg.authDomain || !cfg.projectId) {
+              throw new Error('Firebase configuration not ready');
+            }
+            break;
+          } catch (error) {
+            console.warn('Waiting for Render server:', error);
+          } finally {
+            clearTimeout(timeout);
+          }
+          await new Promise(resolve => setTimeout(resolve, 3000));
         }
-
-        const cfg = await r.json();
 
         if (!cfg.apiKey || !cfg.authDomain || !cfg.projectId) {
           throw new Error('Invalid Firebase configuration');
