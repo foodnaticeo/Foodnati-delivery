@@ -813,6 +813,7 @@
 
   /* SLIDER: stays at the bottom of the sheet, outside scrolling details */
   function removeAcceptSlider() {
+    document.getElementById("fnMapBottomSheet")?.classList.remove("fn-slider-dragging");
     document.getElementById("fnSlideBottomLayer")?.remove();
   }
 
@@ -991,7 +992,7 @@
         <div class="fn-slide-thumb" id="fnThumb" role="slider" tabindex="0"
           aria-label="${stage === "deliver" ? "Slide to deliver" : stage === "pickup" ? "Slide to pickup" : "Slide to accept order"}" aria-valuemin="0"
           aria-valuemax="100" aria-valuenow="0">
-          <i class="fa-solid fa-angles-right" aria-hidden="true"></i>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </div>
       </div>`;
     if (stage !== "accept" && order) layer.prepend(createOrderActionButtons(order, restaurantRow));
@@ -1008,6 +1009,32 @@
     let submitting = false;
     let currentX = 0;
     let pointerOffset = 0;
+    let pointerId = null;
+    let feedbackStep = 0;
+    let slideAudio = null;
+    function feedback(done = false) {
+      try { navigator.vibrate?.(done ? 22 : 8); } catch (_) {}
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!slideAudio || slideAudio.state === "closed") slideAudio = new Audio();
+        const ctx = slideAudio;
+        ctx.resume().catch(() => {});
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        const t = ctx.currentTime;
+        osc.frequency.value = done ? 720 : 480;
+        gain.gain.setValueAtTime(.035, t);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + .055);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + .06);
+        osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+      } catch (_) {}
+    }
+    function unlockSheet() {
+      sheet.classList.remove("fn-slider-dragging");
+      pointerId = null;
+      if (slideAudio) { const ctx = slideAudio; slideAudio = null; setTimeout(() => ctx.close().catch(() => {}), 180); }
+    }
 
     const maxX = () => Math.max(0, track.clientWidth - thumb.offsetWidth - 10);
     function moveThumb(x) {
@@ -1029,7 +1056,7 @@
       submitting = false;
       slideSubmissionInProgress = false;
       layer.classList.remove("fn-slide-loading");
-      thumb.innerHTML = '<i class="fa-solid fa-angles-right" aria-hidden="true"></i>';
+      thumb.innerHTML = '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
       thumb.removeAttribute("aria-busy");
     }
     async function acceptOrder() {
@@ -1080,20 +1107,28 @@
       e.stopPropagation(); // Do not drag the parent order sheet.
       if (accepted || submitting || (e.pointerType === "mouse" && e.button !== 0)) return;
       dragging = true;
+      pointerId = e.pointerId;
+      feedbackStep = 0;
+      sheet.classList.add("fn-slider-dragging");
+      thumb.style.transition = fill.style.transition = "none";
+      feedback();
       pointerOffset = e.clientX - thumb.getBoundingClientRect().left;
       thumb.setPointerCapture(e.pointerId);
     });
     thumb.addEventListener("pointermove", e => {
       e.stopPropagation();
-      if (!dragging || accepted || submitting) return;
+      if (!dragging || accepted || submitting || e.pointerId !== pointerId) return;
       const rect = track.getBoundingClientRect();
       moveThumb(e.clientX - rect.left - pointerOffset - 5);
+      const step = Math.floor(currentX / (maxX() || 1) * 4);
+      if (step > feedbackStep) { feedbackStep = step; feedback(); }
     });
     function endDrag() {
       if (!dragging || accepted || submitting) return;
       dragging = false;
-      if (currentX >= maxX() * 0.9 && maxX() > 0) acceptOrder();
+      if (currentX >= maxX() * 0.9 && maxX() > 0) { feedback(true); unlockSheet(); acceptOrder(); }
       else {
+        unlockSheet();
         thumb.style.transition = "left .25s ease";
         fill.style.transition = "width .25s ease";
         moveThumb(0);
@@ -1103,8 +1138,14 @@
         }, 250);
       }
     }
-    thumb.addEventListener("pointerup", e => { e.stopPropagation(); endDrag(); });
-    thumb.addEventListener("pointercancel", e => { e.stopPropagation(); dragging = false; moveThumb(0); });
+    thumb.addEventListener("pointerup", e => { e.stopPropagation(); if (e.pointerId === pointerId) endDrag(); });
+    function cancelDrag(e) { e.stopPropagation(); if (!dragging || e.pointerId !== pointerId) return; dragging = false; unlockSheet(); moveThumb(0); }
+    thumb.addEventListener("pointercancel", cancelDrag);
+    thumb.addEventListener("lostpointercapture", cancelDrag);
+    // Keep legacy touch/mouse sheet handlers from receiving slider gestures.
+    for (const type of ["touchstart", "touchmove", "touchend", "touchcancel", "mousedown", "mousemove", "mouseup"]) {
+      track.addEventListener(type, e => e.stopPropagation(), {passive:true});
+    }
     thumb.addEventListener("keydown", e => {
       if (accepted || submitting) return;
       if (e.key === "ArrowRight") { e.preventDefault(); moveThumb(currentX + maxX()/10); }
