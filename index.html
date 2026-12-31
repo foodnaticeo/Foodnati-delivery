@@ -240,6 +240,7 @@ html.fn-boot-error #loadingAnimation{display:none}
 body:not(.otp-active) .login-page:not([hidden]){position:relative;isolation:isolate;display:flex;width:100%;max-width:none;min-height:100dvh;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));align-items:flex-end;justify-content:center;background:#111;overflow:hidden}
 body:not(.otp-active) .login-page .login-layout{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;gap:0;width:100%}
 body:not(.otp-active) .login-page .fn-video-background{position:absolute;inset:0;width:100%;height:100%;padding:0;z-index:-2;pointer-events:none}
+.fn-video-background video::-webkit-media-controls{display:none!important}
 .fn-video-background video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .fn-video-background::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.06) 45%,rgba(0,0,0,.65) 78%,#000 100%)}
 body:not(.otp-active) .login-page .login-content{width:100%;max-width:440px;flex:0 0 auto}
@@ -300,7 +301,7 @@ body.otp-active #otpBoxes.invalid .otp-digit{border-color:#e53935;box-shadow:non
 </div>
 
 <main class="login-page"><div class="login-layout">
-<div class="image-section fn-video-background" aria-hidden="true"><video id="fnDeliveryVideo" src="images/delivery.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
+<div class="image-section fn-video-background" aria-hidden="true"><video id="fnDeliveryVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
 <section class="login-content">
 <div class="view" id="mobileView">
 <div class="fn-delivery-brand"><h1>Foodnati</h1><div>DELIVERY PARTNER</div></div>
@@ -1989,10 +1990,33 @@ function toggleProfileDropdown(id, button) {
  const video=document.getElementById('fnDeliveryVideo');
  const page=video.closest('.login-page');
  const mobileView=document.getElementById('mobileView');
- function sync(){
-   const visible=!page.hidden&&!mobileView.hidden&&!document.body.classList.contains('otp-active')&&!document.documentElement.classList.contains('fn-booting')&&!document.documentElement.classList.contains('fn-boot-error')&&!document.hidden;
-   if(visible){video.muted=true;video.loop=true;if(video.paused)video.play().catch(()=>{});}else if(!video.paused)video.pause();
+ let loading=false, ready=false, retry;
+ function visible(){return !page.hidden&&!mobileView.hidden&&!document.body.classList.contains('otp-active')&&!document.documentElement.classList.contains('fn-booting')&&!document.documentElement.classList.contains('fn-boot-error')&&!document.hidden;}
+ async function loadVideo(){
+   if(loading||ready)return;
+   loading=true;
+   try{
+     const response=await fetch('/images/delivery.mp4?localvideo=3',{cache:'no-store'});
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     const bytes=await response.arrayBuffer();
+     if(bytes.byteLength<12||String.fromCharCode(...new Uint8Array(bytes,4,4))!=='ftyp')throw new Error('Invalid MP4 response');
+     video.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+     ready=true;video.load();
+   }catch(e){console.error('Foodnati video load:',e);clearTimeout(retry);if(visible())retry=setTimeout(sync,3000);}
+   finally{loading=false;}
+   if(ready)sync();
  }
+ function sync(){
+   if(!visible()){video.pause();clearTimeout(retry);return;}
+   if(!ready){void loadVideo();return;}
+   video.defaultMuted=true;video.muted=true;video.loop=true;video.playsInline=true;video.controls=false;
+   if(video.paused)video.play().catch(e=>console.warn('Foodnati video play:',e));
+ }
+ video.addEventListener('canplay',sync);
+ video.addEventListener('ended',()=>{if(visible()){video.currentTime=0;sync();}});
+ video.addEventListener('error',()=>console.error('Foodnati video decode:',video.error?.code,video.error?.message));
+ document.addEventListener('pointerdown',sync,{passive:true});
+ window.addEventListener('pageshow',sync);
  const observer=new MutationObserver(sync);
  [page,mobileView,document.body,document.documentElement].forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));
  document.addEventListener('visibilitychange',sync);sync();
