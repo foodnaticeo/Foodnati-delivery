@@ -226,6 +226,9 @@ html.fn-boot-error #loadingAnimation{display:none}
 @keyframes fnBar{from{transform:scaleX(.18)}to{transform:scaleX(1)}}
 @media(max-width:375px){#loadingAnimation{width:200px;height:50px}}
 @media(min-width:768px){#loadingAnimation{width:280px;height:70px}}
+#loadingAnimation{position:relative;width:38px;height:38px;aspect-ratio:1;max-width:none}
+#loadingAnimation i{position:absolute;left:17px;top:2px;width:4px;height:10px;border-radius:3px;background:#777;transform-origin:2px 17px;transform:rotate(calc(var(--i)*30deg));animation:fnSegment .78s linear infinite;animation-delay:calc(var(--i)*-.065s)}
+@keyframes fnSegment{from{opacity:1}to{opacity:.15}}
 </style>
 <script>
 (function(){
@@ -241,7 +244,9 @@ body:not(.otp-active) .login-page:not([hidden]){position:relative;isolation:isol
 body:not(.otp-active) .login-page .login-layout{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;gap:0;width:100%}
 body:not(.otp-active) .login-page .fn-video-background{position:absolute;inset:0;width:100%;height:100%;padding:0;z-index:-2;pointer-events:none}
 .fn-video-background video::-webkit-media-controls{display:none!important}
-.fn-video-background video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.fn-video-background{background:#111 url("images/videocover.png") center/cover no-repeat}
+.fn-video-background video{opacity:0; width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.fn-video-background video.is-playing{opacity:1}
 .fn-video-background::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.06) 45%,rgba(0,0,0,.65) 78%,#000 100%)}
 body:not(.otp-active) .login-page .login-content{width:100%;max-width:440px;flex:0 0 auto}
 #mobileView .fn-delivery-brand{text-align:center;color:white;margin-bottom:20px}
@@ -265,23 +270,11 @@ body.otp-active #otpBoxes.invalid .otp-digit{border-color:#e53935;box-shadow:non
   <div id="loadingAnimation" role="img" aria-label="Loading animation"></div>
   <div id="fnStartupError" role="alert">Unable to restore your session. Please check your internet connection.<div><button id="fnStartupRetry" type="button" onclick="location.reload()">Retry</button></div></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
 <script>
 (function(){
-  const encoded = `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`.replace(/\s/g, "");
-  async function startLoading(){
-    const container=document.getElementById('loadingAnimation');
-    if(!container) return;
-    try {
-      const bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
-      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      const json=await new Response(stream).text();
-      const animationData=JSON.parse(json);
-      if(typeof lottie==='undefined') throw new Error('Lottie player not loaded');
-      lottie.loadAnimation({container,renderer:'svg',loop:true,autoplay:true,animationData});
-    } catch(error){console.error('Loading animation error:',error);}
-  }
-  startLoading();
+  const container=document.getElementById('loadingAnimation');
+  for(let i=0;i<12;i++){const bar=document.createElement('i');bar.style.setProperty('--i',i);container.appendChild(bar);}
   // Network or Firebase SDK may stall; never leave the user on an endless loader.
   if (document.documentElement.classList.contains('fn-booting')) {
     setTimeout(() => {
@@ -301,7 +294,7 @@ body.otp-active #otpBoxes.invalid .otp-digit{border-color:#e53935;box-shadow:non
 </div>
 
 <main class="login-page"><div class="login-layout">
-<div class="image-section fn-video-background" aria-hidden="true"><video id="fnDeliveryVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
+<div class="image-section fn-video-background" aria-hidden="true"><video id="fnDeliveryVideo" poster="images/videocover.png" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
 <section class="login-content">
 <div class="view" id="mobileView">
 <div class="fn-delivery-brand"><h1>Foodnati</h1><div>DELIVERY PARTNER</div></div>
@@ -1990,31 +1983,38 @@ function toggleProfileDropdown(id, button) {
  const video=document.getElementById('fnDeliveryVideo');
  const page=video.closest('.login-page');
  const mobileView=document.getElementById('mobileView');
- let loading=false, ready=false, retry;
+ let loading=false, ready=false, failed=false;
  function visible(){return !page.hidden&&!mobileView.hidden&&!document.body.classList.contains('otp-active')&&!document.documentElement.classList.contains('fn-booting')&&!document.documentElement.classList.contains('fn-boot-error')&&!document.hidden;}
  async function loadVideo(){
-   if(loading||ready)return;
+   if(loading||ready||failed)return;
    loading=true;
    try{
-     const response=await fetch('/images/delivery.mp4?localvideo=3',{cache:'no-store'});
+     const controller=new AbortController();
+     const timeout=setTimeout(()=>controller.abort(),12000);
+     let response,bytes;
+     try{response=await fetch('/images/delivery.mp4?localvideo=3',{cache:'no-store',signal:controller.signal});
      if(!response.ok)throw new Error('HTTP '+response.status);
-     const bytes=await response.arrayBuffer();
+     bytes=await response.arrayBuffer();}finally{clearTimeout(timeout);}
      if(bytes.byteLength<12||String.fromCharCode(...new Uint8Array(bytes,4,4))!=='ftyp')throw new Error('Invalid MP4 response');
      video.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
      ready=true;video.load();
-   }catch(e){console.error('Foodnati video load:',e);clearTimeout(retry);if(visible())retry=setTimeout(sync,3000);}
+   }catch(e){console.error('Foodnati video load:',e);failed=true;video.classList.remove('is-playing');}
    finally{loading=false;}
    if(ready)sync();
  }
  function sync(){
-   if(!visible()){video.pause();clearTimeout(retry);return;}
+   if(!visible()){video.pause();video.classList.remove('is-playing');return;}
+   if(failed)return;
    if(!ready){void loadVideo();return;}
    video.defaultMuted=true;video.muted=true;video.loop=true;video.playsInline=true;video.controls=false;
-   if(video.paused)video.play().catch(e=>console.warn('Foodnati video play:',e));
+   if(video.paused)video.play().catch(e=>{video.classList.remove('is-playing');console.warn('Foodnati video play:',e);});
+   else if(video.readyState>=2)video.classList.add('is-playing');
  }
  video.addEventListener('canplay',sync);
  video.addEventListener('ended',()=>{if(visible()){video.currentTime=0;sync();}});
- video.addEventListener('error',()=>console.error('Foodnati video decode:',video.error?.code,video.error?.message));
+ video.addEventListener('playing',()=>{if(visible())video.classList.add('is-playing');});
+ video.addEventListener('waiting',()=>video.classList.remove('is-playing'));
+ video.addEventListener('error',()=>{failed=true;video.classList.remove('is-playing');});
  document.addEventListener('pointerdown',sync,{passive:true});
  window.addEventListener('pageshow',sync);
  const observer=new MutationObserver(sync);
