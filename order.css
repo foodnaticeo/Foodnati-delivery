@@ -1119,3 +1119,13 @@ p.fn-order-restaurant-detail-address {
   rotate: none !important;
   scale: none !important;
 }
+
+    #fnMapBottomSheet .fn-bag-search {position:relative;width:120px;height:100px;flex:0 0 100px;margin:0 auto;display:grid;place-items:center;overflow:hidden;pointer-events:none;}
+    #fnMapBottomSheet .fn-bag-search-image {width:88px;height:88px;object-fit:contain;display:block;}
+    #fnMapBottomSheet .fn-bag-search-orbit {position:absolute;inset:0;display:grid;place-items:center;}
+    #fnMapBottomSheet .fn-bag-search-orbit svg {width:42px;height:42px;animation:fnBagSearchOrbit 2.8s linear infinite;filter:drop-shadow(0 2px 2px #0002);}
+    @keyframes fnBagSearchOrbit {from{transform:rotate(0deg) translateX(25px) rotate(0deg)}to{transform:rotate(360deg) translateX(25px) rotate(-360deg)}}
+    @media(prefers-reduced-motion:reduce){#fnMapBottomSheet .fn-bag-search-orbit svg{animation:none;transform:translateX(20px)}}
+  
+#fnMapBottomSheet .fn-waiting-dots {display:none!important;}
+#fnMapBottomSheet .fn-map-sheet-content > h3 {display:none!important;}
