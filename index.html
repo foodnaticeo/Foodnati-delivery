@@ -264,6 +264,11 @@ body.otp-active #otpBoxes.invalid .otp-digit{border-color:#e53935;box-shadow:non
 #mobileView .terms a{color:white;border-bottom:1px dashed #aaa;font-weight:500}
 @media(max-height:420px){#mobileView .fn-delivery-brand{margin-bottom:10px}#mobileView .fn-delivery-brand h1{font-size:34px}}
 </style>
+<style>
+#mobileForm .field-label{white-space:nowrap;font-size:clamp(11px,4cqw,15px)}
+body.fn-mobile-keyboard:not(.otp-active) .login-page:not([hidden]){height:var(--fn-login-height);min-height:var(--fn-login-height);max-height:var(--fn-login-height);overflow:hidden}
+body.fn-mobile-keyboard:not(.otp-active) #mobileForm{position:relative;z-index:3;transform:translateY(var(--fn-form-shift,0px))}
+</style>
 </head>
 <body>
 <div id="fnStartup" role="status" aria-label="Loading Foodnati">
@@ -304,7 +309,7 @@ body.otp-active #otpBoxes.invalid .otp-digit{border-color:#e53935;box-shadow:non
 <p class="error" id="mobileError" role="alert"></p>
 <button class="primary-btn" id="continueBtn" type="submit" disabled><span>Continue</span></button>
 </form>
-<p class="terms">By continuing, you agree to our <a href="#" onclick="return false">Terms &amp; Conditions</a> and <a href="#" onclick="return false">Privacy Policy</a></p>
+<p class="terms">By continuing, you agree to our <a id="fnTermsConditions" href="#" onclick="return false">Terms &amp; Conditions</a> and <a id="fnPrivacyPolicy" href="#" onclick="return false">Privacy Policy</a></p>
 </div>
 <div class="view" id="otpView" hidden>
 <h1>Verify <span>OTP</span></h1>
@@ -2020,6 +2025,33 @@ function toggleProfileDropdown(id, button) {
  const observer=new MutationObserver(sync);
  [page,mobileView,document.body,document.documentElement].forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));
  document.addEventListener('visibilitychange',sync);sync();
+})();
+</script>
+<script>
+(function(){
+ const input=document.getElementById('mobile'), form=document.getElementById('mobileForm');
+ const page=document.querySelector('.login-page'), view=document.getElementById('mobileView');
+ const vv=window.visualViewport, body=document.body;
+ let base=0, frame=0;
+ function clear(){body.classList.remove('fn-mobile-keyboard');form.style.removeProperty('--fn-form-shift');page.style.removeProperty('--fn-login-height');}
+ function update(){
+   frame=0;
+   if(document.activeElement!==input||view.hidden||page.hidden||body.classList.contains('otp-active')){clear();return;}
+   const height=vv?vv.height:window.innerHeight;
+   if(!base||base-height<100){clear();return;}
+   page.style.setProperty('--fn-login-height',base+'px');
+   body.classList.add('fn-mobile-keyboard');
+   form.style.setProperty('--fn-form-shift','0px');
+   const bottom=form.getBoundingClientRect().bottom;
+   const visibleBottom=(vv?vv.offsetTop:0)+height;
+   form.style.setProperty('--fn-form-shift',Math.min(0,visibleBottom-bottom-12)+'px');
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+ input.addEventListener('pointerdown',()=>{if(document.activeElement!==input)base=page.getBoundingClientRect().height;},{passive:true});
+ input.addEventListener('focus',()=>{if(!base)base=page.getBoundingClientRect().height;schedule();});
+ input.addEventListener('blur',()=>{clear();base=0;});
+ window.addEventListener('resize',schedule,{passive:true});
+ if(vv){vv.addEventListener('resize',schedule,{passive:true});vv.addEventListener('scroll',schedule,{passive:true});}
 })();
 </script>
 </body>
