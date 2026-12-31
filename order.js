@@ -1176,6 +1176,17 @@
   const offerStyle = document.createElement("style");
   offerStyle.textContent = `.fnOfferCountdown{position:relative;isolation:isolate}.fnOfferCountdown svg{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;z-index:2}.fn-order-wait-enter{animation:fnWaitEnter .18s ease-out both}@keyframes fnWaitEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.fn-order-wait-enter{animation:none}}`;
   document.head.appendChild(offerStyle);
+
+  const bagSearchStyle = document.createElement("style");
+  bagSearchStyle.textContent = `
+    #fnMapBottomSheet .fn-bag-search {position:relative;width:120px;height:100px;flex:0 0 100px;margin:0 auto;display:grid;place-items:center;overflow:hidden;pointer-events:none;}
+    #fnMapBottomSheet .fn-bag-search-image {width:88px;height:88px;object-fit:contain;display:block;}
+    #fnMapBottomSheet .fn-bag-search-orbit {position:absolute;inset:0;display:grid;place-items:center;}
+    #fnMapBottomSheet .fn-bag-search-orbit svg {width:42px;height:42px;animation:fnBagSearchOrbit 2.8s linear infinite;filter:drop-shadow(0 2px 2px #0002);}
+    @keyframes fnBagSearchOrbit {from{transform:rotate(0deg) translateX(25px) rotate(0deg)}to{transform:rotate(360deg) translateX(25px) rotate(-360deg)}}
+    @media(prefers-reduced-motion:reduce){#fnMapBottomSheet .fn-bag-search-orbit svg{animation:none;transform:translateX(20px)}}
+  `;
+  document.head.appendChild(bagSearchStyle);
   function showWaiting() {
     stopOfferTimer();
     removeAcceptSlider();
@@ -1189,7 +1200,7 @@
     if (!content) return;
 
     if (
-      content.dataset.mode === "waiting"
+      content.dataset.mode === "waiting" && content.querySelector(".fn-bag-search")
     ) {
       return;
     }
@@ -1199,14 +1210,23 @@
     content.dataset.mode = "waiting";
 
     content.innerHTML = `
-      <div class="fn-waiting-dots fn-order-wait-enter">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="fn-bag-search" role="status" aria-label="Searching for orders">
+        <img alt="" class="fn-bag-search-image" decoding="async">
+        <div class="fn-bag-search-orbit" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="20" cy="20" r="13" fill="white" fill-opacity=".55" stroke="#11884a" stroke-width="4"/><path d="M30 30L42 42" stroke="#11884a" stroke-width="6" stroke-linecap="round"/></svg>
+        </div>
       </div>
-
-      <h3 class="fn-order-wait-enter">Waiting for orders</h3>
     `;
+    const bag = content.querySelector(".fn-bag-search-image");
+    // Android WebView intercepts these same-origin paths and serves bundled assets first.
+    const bagSources = ["/images/bag2.png", "/bag2.png"];
+    let bagSourceIndex = 0;
+    bag.addEventListener("error", () => {
+      bagSourceIndex++;
+      if (bagSourceIndex < bagSources.length) bag.src = bagSources[bagSourceIndex];
+      else bag.style.visibility = "hidden";
+    });
+    bag.src = bagSources[0];
   }
 
   /* =====================================
