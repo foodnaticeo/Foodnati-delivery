@@ -1103,3 +1103,9 @@ p.fn-order-restaurant-detail-address {
 #acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]):not(.fn-sheet-expanded) { height:auto !important; max-height:85% !important; }
 #acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]) .fnExpandedOrderDetails { width:100%; padding-top:16px; }
 #acceptedScreen #fnMapBottomSheet.fn-compact-order-sheet[data-order-stage]:not([data-order-stage="accept"]) #fnSlideBottomLayer { flex-shrink:0 !important; }
+/* Stable horizontal slider: all three stages. */
+#fnMapBottomSheet #fnSlideBottomLayer .fn-slide-track {touch-action:none!important;overscroll-behavior:contain;background:#e4f4e9!important;}
+#fnMapBottomSheet #fnSlideBottomLayer .fn-slide-thumb {background:#11884a!important;color:#fff!important;touch-action:none!important;animation:none!important;font-size:20px;}
+#fnMapBottomSheet #fnSlideBottomLayer .fn-slide-fill {background:#11884a!important;animation:none!important;}
+#fnMapBottomSheet.fn-slider-dragging {transform:none!important;transition:none!important;animation:none!important;}
+#fnMapBottomSheet.fn-slider-dragging .fn-map-sheet-content {overflow-y:hidden!important;}
