@@ -1399,6 +1399,8 @@
   async function checkOrders() {
     if (busy || slideSubmissionInProgress || window.FoodnatiDeliveryCompletion?.isShowing) return;
     if (!isOnline()) { return; }
+    const initialContent = getContent();
+    if (initialContent && initialContent.dataset.mode !== "new-order" && !initialContent.querySelector(".fn-bag-search")) showWaiting();
 
     const db = getClient();
 
