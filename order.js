@@ -93,7 +93,7 @@
     fnAlertedOrders.add(id); // Never retrigger from the 3-second polling refresh.
     fnStopNewOrderAlert();
     fnAlertOrderId = id;
-    window.dispatchEvent(new CustomEvent("foodnati:new-order-alert", { detail: { orderId: id } }));
+    // Audio and haptics only; do not trigger external new-order sheet motion.
     const duration = 4;
     const AudioContextType = window.AudioContext || window.webkitAudioContext;
     if (AudioContextType) {
