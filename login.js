@@ -28,7 +28,7 @@
     '<span class="spinner" aria-label="Loading" role="status"></span>';
 
   function setBusy(button, isBusy, label) {
-    button.disabled = isBusy;
+    button.disabled = isBusy || (button.id === 'continueBtn' && !/^[6-9]\d{9}$/.test(mobile.value)) || (button.id === 'verifyBtn' && !/^\d{6}$/.test(digits.map(d => d.value).join('')));
     button.innerHTML = isBusy
       ? spinner
       : '<span>' + label + '</span>';
@@ -36,12 +36,19 @@
 
   function setError(id, msg) {
     const el = $(id);
-    el.textContent = msg;
-    el.classList.toggle('show', !!msg);
+    el.textContent = '';
+    el.classList.remove('show');
+    if (id === 'otpError') $('otpBoxes').classList.toggle('invalid', /invalid OTP/i.test(msg));
 
     if (id === 'mobileError') {
       $('mobileBox').classList.toggle('invalid', !!msg);
     }
+  }
+
+  function refreshButtons() {
+    if (busy || $('verifiedMessage').classList.contains('show')) return;
+    $('continueBtn').disabled = !/^[6-9]\d{9}$/.test(mobile.value);
+    $('verifyBtn').disabled = !/^\d{6}$/.test(digits.map(d => d.value).join(''));
   }
 
   function otpError(err) {
@@ -236,6 +243,7 @@
     resendUntil = Date.now() + 59000;
     countdown();
 
+    refreshButtons();
     digits[0].focus();
   }
 
@@ -253,6 +261,7 @@
     $('mobileView').hidden = false;
 
     setError('mobileError', '');
+    refreshButtons();
     mobile.focus();
   }
 
@@ -375,6 +384,7 @@
 
   mobile.value = '';
   localStorage.removeItem(MOBILE_KEY);
+  refreshButtons();
 
   mobile.addEventListener('input', () => {
     mobile.value = mobile.value
@@ -382,6 +392,7 @@
       .slice(0, 10);
 
     setError('mobileError', '');
+    refreshButtons();
   });
 
   $('mobileForm').addEventListener('submit', async e => {
@@ -437,6 +448,8 @@
 
     const next = Math.min(5, start + clean.length);
     digits[next].focus();
+    setError('otpError', '');
+    refreshButtons();
   }
 
   digits.forEach((d, i) => {
@@ -457,10 +470,12 @@
       }
     });
 
+    d.addEventListener('input', refreshButtons);
     d.addEventListener('keydown', e => {
       if (e.key === 'Backspace' && !d.value && i > 0) {
         digits[i - 1].value = '';
         digits[i - 1].focus();
+        refreshButtons();
       }
 
       if (e.key === 'ArrowLeft' && i > 0) {
@@ -591,6 +606,7 @@
           localStorage.removeItem(SESSION_MOBILE_KEY);
           document.documentElement.classList.remove('fn-booting', 'fn-boot-error');
           mobile.value = '';
+          refreshButtons();
           console.log('No saved Firebase login session');
           return;
         }
