@@ -38,7 +38,6 @@
 
   const REFRESH_MS = 3000;
   document.getElementById("fnOrderDebug")?.remove();
-  const RATE_PER_KM = 13;
 
   let busy = false;
   let lastRendered = "";
@@ -385,29 +384,10 @@
     return km.toFixed(2) + " Kilometer";
   }
 
-  /* =====================================
-     AUTOMATIC EARNINGS
-
-     0 - 1 KM = ₹13
-     >1 - 2 KM = ₹26
-     >2 - 3 KM = ₹39
-     >3 - 4 KM = ₹52
-  ===================================== */
-
+  /* First 3 km: ₹30 fixed; each additional started km: ₹12. */
   function calculateEarnings(distanceKm) {
-    if (
-      distanceKm === null ||
-      !Number.isFinite(distanceKm)
-    ) {
-      return null;
-    }
-
-    const kilometers = Math.max(
-      1,
-      Math.ceil(distanceKm)
-    );
-
-    return kilometers * RATE_PER_KM;
+    if (!Number.isFinite(distanceKm) || distanceKm < 0) return null;
+    return 30 + Math.max(0, Math.ceil(distanceKm - 3)) * 12;
   }
 
   function formatEarnings(amount) {
@@ -1775,12 +1755,16 @@
       window.FoodnatiOrderFeed?.refresh?.();
     };
   }
+  function calculateEarnings(distanceKm) {
+    if (!Number.isFinite(distanceKm) || distanceKm < 0) return null;
+    return 30 + Math.max(0, Math.ceil(distanceKm - 3)) * 12;
+  }
   function calcTrip(order,restaurantRow){
     const restaurant=json(order.restaurant_details),customer=json(order.delivery_location),bill=json(order.bill_details);
     const a=coords({latitude:restaurantRow?.restaurant_latitude??restaurant.restaurant_latitude??restaurant.location?.latitude,longitude:restaurantRow?.restaurant_longitude??restaurant.restaurant_longitude??restaurant.location?.longitude});
     const b=coords(customer);
     const estimatedKm=haversine(a,b);
-    const earnings=estimatedKm===null?null:Math.max(1,Math.ceil(estimatedKm))*13;
+    const earnings=calculateEarnings(estimatedKm);
     const amount=num(bill.final_total);
     return {estimatedKm,earnings,amount:Number.isFinite(amount)?amount:null};
   }
